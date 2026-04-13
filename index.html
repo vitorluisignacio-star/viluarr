@@ -433,7 +433,7 @@
 
             if (step === 0) userAnswers.name = displayVal;
             else if (step === 1) userAnswers.sector = type; 
-            else if (step === 2) userAnswers.pain = type; 
+            else if (step === 2) userAnswers.pain = displayVal; 
             else if (step === 3) userAnswers.goal = type;
 
             messages.innerHTML += `<div class="flex justify-end animate-fade-in"><div class="bg-purple-900/40 p-4 rounded-3xl rounded-tr-none text-white/90 border border-purple-500/30 max-w-[90%] backdrop-blur-md text-xs">${displayVal}</div></div>`;
