@@ -5,127 +5,130 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>VILUAR | Conexão que gera valor</title>
     
-    <!-- FRAMEWORKS E FONTES -->
+    <!-- FRAMEWORKS E FONTES DE ELITE -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <style>
         :root {
-            --neon-purple: #7b2ff7;
-            --neon-blue: #2f4df7;
-            --deep-space: #0a0026; 
-            --champagne: #f7e7ce;
-            --carbon: #050012;
+            --neon-cyan: #00e5ff;
+            --neon-cyan-dark: #0099b3;
+            --dark-graphite: #0d0d12; 
+            --deep-black: #030305;
             --platinum: #ffffff;
         }
 
         body { 
             font-family: 'Inter', sans-serif; 
-            background: radial-gradient(circle at 50% 50%, #0d0033 0%, #050012 100%);
+            background: radial-gradient(circle at 50% 0%, var(--dark-graphite) 0%, var(--deep-black) 100%);
             color: white; 
             scroll-behavior: smooth; 
             overflow-x: hidden;
+            background-attachment: fixed;
         }
 
-        .serif { font-family: 'Playfair Display', serif; }
+        /* FONTE DOS TÍTULOS - SYNE (Premium/Geométrica) */
+        .title-font { font-family: 'Syne', sans-serif; }
         
         /* LOGO E IDENTIDADE */
         .brand-container { display: flex; flex-direction: column; align-items: flex-start; line-height: 1; }
         .logo-viluar {
-            font-family: 'Syncopate', sans-serif;
-            font-weight: 700;
-            letter-spacing: 0.5em;
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            letter-spacing: 0.4em;
             text-transform: uppercase;
-            color: var(--champagne);
+            color: var(--platinum);
             transition: all 0.4s ease;
             cursor: default;
         }
         .logo-viluar:hover {
-            text-shadow: 0 0 20px var(--neon-purple);
+            text-shadow: 0 0 20px var(--neon-cyan);
+            color: var(--neon-cyan);
             transform: scale(1.02);
-            color: white;
         }
         .tagline-viluar {
-            font-family: 'Syncopate', sans-serif;
-            font-size: 5px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 6px;
             text-transform: uppercase;
-            color: var(--champagne);
-            opacity: 0.8;
-            margin-top: 6px;
-            letter-spacing: 0.35em;
+            color: var(--neon-cyan);
+            opacity: 0.9;
+            margin-top: 4px;
+            letter-spacing: 0.4em;
         }
 
+        /* TEXTURA SUTIL NO FUNDO */
         body::before {
             content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background-image: url("https://www.transparenttextures.com/patterns/stardust.png");
-            opacity: 0.05; pointer-events: none; z-index: 1;
+            opacity: 0.04; pointer-events: none; z-index: 1;
         }
-
-        .bg-neon-gradient { background: linear-gradient(135deg, #12004d 0%, var(--deep-space) 100%); }
 
         /* HELENA CONTAINER */
         .helena-container {
-            box-shadow: 0 0 60px rgba(123, 47, 247, 0.15);
-            border: 1px solid rgba(123, 47, 247, 0.2);
-            background: rgba(10, 0, 30, 0.7);
+            box-shadow: 0 0 60px rgba(0, 229, 255, 0.08);
+            border: 1px solid rgba(0, 229, 255, 0.15);
+            background: rgba(5, 5, 8, 0.8);
             backdrop-filter: blur(20px);
         }
-        .typing-dot { width: 4px; height: 4px; background: var(--neon-purple); border-radius: 50%; animation: blink 1.4s infinite both; }
+        .typing-dot { width: 4px; height: 4px; background: var(--neon-cyan); border-radius: 50%; animation: blink 1.4s infinite both; }
         @keyframes blink { 0%, 80%, 100% { opacity: 0; } 40% { opacity: 1; } }
 
         /* CARTÕES - DESIGN PREMIUM */
         .plan-card {
-            background: rgba(10, 0, 30, 0.6);
+            background: rgba(10, 10, 15, 0.6);
             backdrop-filter: blur(15px);
-            border: 1px solid rgba(229, 231, 235, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.05);
             transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
             display: flex; flex-direction: column; justify-content: space-between;
             height: 100%;
         }
-        .plan-card:hover { transform: translateY(-10px); border-color: var(--champagne); box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5); z-index: 10; position: relative; }
+        .plan-card:hover { transform: translateY(-10px); border-color: var(--neon-cyan); box-shadow: 0 15px 30px rgba(0, 0, 0, 0.8); z-index: 10; position: relative; }
         
-        /* BOTÕES CALIBRADOS */
+        /* BOTÕES CALIBRADOS PARA A NOVA PALETA */
         .btn-platinum {
-            border: 1.5px solid rgba(255, 255, 255, 0.4); 
-            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.3); 
+            background: rgba(255, 255, 255, 0.03);
             color: white !important;
             font-weight: 700;
             transition: all 0.3s ease;
         }
-        .btn-platinum:hover { background: white; color: black !important; box-shadow: 0 0 20px rgba(255, 255, 255, 0.3); }
+        .btn-platinum:hover { background: white; color: black !important; box-shadow: 0 0 20px rgba(255, 255, 255, 0.2); border-color: white; }
 
         .btn-hunter {
-            background: var(--neon-purple);
-            color: white !important;
+            background: rgba(0, 229, 255, 0.1);
+            border: 1px solid var(--neon-cyan);
+            color: var(--neon-cyan) !important;
             font-weight: 800;
-            box-shadow: 0 0 15px rgba(123, 47, 247, 0.3);
             transition: all 0.3s ease;
         }
-        .btn-hunter:hover { filter: brightness(1.2); transform: scale(1.02); }
+        .btn-hunter:hover { background: var(--neon-cyan); color: black !important; box-shadow: 0 0 20px rgba(0, 229, 255, 0.4); transform: scale(1.02); }
 
-        .btn-apex-gold {
-            background-color: var(--champagne) !important;
+        .btn-apex-cyan {
+            background-color: var(--neon-cyan) !important;
             color: #000000 !important; 
-            font-weight: 900 !important;
+            font-weight: 800 !important;
             letter-spacing: 0.1em;
             transition: all 0.3s ease;
         }
-        .btn-apex-gold:hover { background-color: #ffffff !important; box-shadow: 0 0 30px rgba(247, 231, 206, 0.4); }
+        .btn-apex-cyan:hover { background-color: #ffffff !important; box-shadow: 0 0 30px rgba(0, 229, 255, 0.6); transform: scale(1.03); }
 
         .scroll-reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
         .scroll-reveal.active { opacity: 1; transform: translateY(0); }
 
-        /* MAPA DA VITÓRIA - CORREÇÃO MOBILE */
+        /* MAPA DA VITÓRIA - CORREÇÃO MOBILE + CIANO */
         .victory-path { position: relative; padding: 40px 0; }
         .victory-path::before { 
             content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; 
-            background: linear-gradient(to bottom, transparent, var(--neon-purple), var(--neon-blue), transparent); 
-            transform: translateX(-50%); 
+            background: linear-gradient(to bottom, transparent, var(--neon-cyan), transparent); 
+            transform: translateX(-50%); opacity: 0.5;
         }
         .step-dot { 
-            width: 14px; height: 14px; background: var(--champagne); border-radius: 50%; 
-            box-shadow: 0 0 15px var(--neon-purple); position: absolute; left: 50%; top: 0; transform: translateX(-50%); 
+            width: 14px; height: 14px; background: var(--neon-cyan); border-radius: 50%; 
+            box-shadow: 0 0 15px var(--neon-cyan); position: absolute; left: 50%; top: 0; transform: translateX(-50%); 
         }
 
         /* AJUSTES RESPONSIVOS (MOBILE) */
@@ -135,18 +138,30 @@
             .mobile-step-content { padding-left: 56px !important; padding-right: 0 !important; text-align: left !important; }
         }
 
-        .faq-item { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 15px; margin-bottom: 10px; overflow: hidden; transition: 0.3s; }
-        .faq-question { padding: 16px 20px; cursor: pointer; display: flex; justify-content: space-between; color: var(--champagne); font-weight: 600; }
-        .faq-answer { max-height: 0; padding: 0 20px; color: rgba(255, 255, 255, 0.6); font-size: 0.9rem; transition: 0.3s; opacity: 0; }
-        .faq-item.active { border-color: var(--neon-purple); background: rgba(123, 47, 247, 0.05); }
+        .faq-item { background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 15px; margin-bottom: 10px; overflow: hidden; transition: 0.3s; }
+        .faq-question { padding: 16px 20px; cursor: pointer; display: flex; justify-content: space-between; color: white; font-weight: 600; }
+        .faq-answer { max-height: 0; padding: 0 20px; color: rgba(255, 255, 255, 0.5); font-size: 0.9rem; transition: 0.3s; opacity: 0; }
+        .faq-item.active { border-color: var(--neon-cyan); background: rgba(0, 229, 255, 0.03); }
+        .faq-item.active .faq-question { color: var(--neon-cyan); }
         .faq-item.active .faq-answer { max-height: 250px; padding-bottom: 20px; opacity: 1; }
 
-        .chat-input-wrapper { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(123, 47, 247, 0.3); border-radius: 20px; padding: 5px 15px; transition: all 0.3s; }
-        .chat-input-wrapper:focus-within { border-color: var(--champagne); }
-        .chat-input { background: transparent; border: none; color: white; padding: 12px; width: 100%; outline: none; font-size: 0.9rem; }
+        .chat-input-wrapper { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; padding: 5px 15px; transition: all 0.3s; }
+        .chat-input-wrapper:focus-within { border-color: var(--neon-cyan); background: rgba(0, 229, 255, 0.02); }
+        .chat-input { background: transparent; border: none; color: white; padding: 12px; width: 100%; outline: none; font-size: 0.9rem; font-family: 'Inter', sans-serif;}
+        
+        /* --- ANIMAÇÃO HELENA (VIDEO INTERATIVO) --- */
+        #stage { background: #05080A; width: 100%; aspect-ratio: 16/9; overflow: hidden; position: relative; cursor: pointer; font-family: 'Inter', sans-serif; }
+        canvas#c { position: absolute; inset: 0; width: 100%; height: 100%; }
+        #ui { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 8%; }
+        #caption { color: #fff; font-size: clamp(11px, 2.2vw, 22px); font-weight: 400; text-align: center; max-width: 80%; line-height: 1.6; letter-spacing: 0.01em; min-height: 3em; opacity: 0; transition: opacity 0.6s ease; }
+        #scene-label { position: absolute; top: 6%; left: 50%; transform: translateX(-50%); font-size: clamp(9px, 1.2vw, 12px); color: rgba(0, 229, 255, 0.6); letter-spacing: 0.22em; text-align: center; opacity: 0; transition: opacity 0.5s; font-weight: bold; font-family: 'Syne', sans-serif;}
+        #bar { position: absolute; bottom: 0; left: 0; height: 3px; background: var(--neon-cyan); width: 0%; transition: none; }
+        #replay { position: absolute; bottom: 14px; right: 16px; background: transparent; border: 1px solid rgba(0, 229, 255, 0.4); color: var(--neon-cyan); font-size: 10px; letter-spacing: 0.12em; padding: 6px 16px; cursor: pointer; display: none; font-family: inherit; font-weight: bold; border-radius: 6px; transition: all 0.3s; z-index: 30;}
+        #replay:hover { background: rgba(0, 229, 255, 0.1); box-shadow: 0 0 15px rgba(0,229,255,0.2); }
+        #hint { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); font-size: 10px; color: rgba(255, 255, 255, 0.3); letter-spacing: 0.1em; }
     </style>
 </head>
-<body class="selection:bg-purple-900 selection:text-white">
+<body class="selection:bg-cyan-500 selection:text-black">
 
     <!-- NAV -->
     <nav class="fixed w-full z-50 bg-black/60 backdrop-blur-xl border-b border-white/5">
@@ -156,10 +171,10 @@
                 <div class="tagline-viluar">Conexão que gera valor</div>
             </div>
             <div class="hidden md:flex space-x-10 text-[10px] uppercase tracking-[0.3em] font-semibold text-white/50">
-                <a href="#manifesto" class="hover:text-white transition">Manifesto</a>
-                <a href="#estrategia" class="hover:text-white transition">Planos & Helena</a>
+                <a href="#manifesto" class="hover:text-cyan-400 transition">Manifesto</a>
+                <a href="#estrategia" class="hover:text-cyan-400 transition">Planos & Helena</a>
             </div>
-            <a href="https://wa.me/5511993606619?text=Olá!%20Gostaria%20de%20solicitar%20acesso%20comercial." target="_blank" class="bg-white/5 border border-white/10 px-6 py-2 text-[10px] uppercase tracking-widest text-champagne hover:bg-white hover:text-black transition rounded-full font-bold">
+            <a href="https://wa.me/5511993606619?text=Olá!%20Gostaria%20de%20solicitar%20acesso%20comercial." target="_blank" class="bg-white/5 border border-white/10 px-6 py-2 text-[10px] uppercase tracking-widest text-white hover:bg-cyan-400 hover:text-black hover:border-cyan-400 transition rounded-full font-bold">
                 Solicitar Acesso
             </a>
         </div>
@@ -167,45 +182,61 @@
 
     <!-- HERO -->
     <section class="relative min-h-[100svh] flex items-center justify-center pt-20 overflow-hidden text-center px-6">
-        <div class="absolute inset-0 z-0 opacity-50">
-            <div class="absolute top-[-10%] left-[-10%] w-[70%] h-[70%] bg-purple-900/10 rounded-full blur-[160px]"></div>
-            <div class="absolute bottom-[-10%] right-[-10%] w-[60%] h-[60%] bg-indigo-800/10 rounded-full blur-[160px]"></div>
+        <div class="absolute inset-0 z-0 opacity-30">
+            <div class="absolute top-[-10%] left-[-10%] w-[70%] h-[70%] bg-cyan-900/10 rounded-full blur-[160px]"></div>
+            <div class="absolute bottom-[-10%] right-[-10%] w-[60%] h-[60%] bg-gray-800/20 rounded-full blur-[160px]"></div>
         </div>
         <div class="relative z-10 max-w-5xl mx-auto">
-            <h1 class="text-4xl md:text-6xl lg:text-7xl serif mb-6 md:mb-8 leading-tight">Vendas não podem ser um <span class="italic text-champagne">jogo de sorte.</span></h1>
-            <p class="text-base md:text-lg lg:text-xl text-white/70 mb-10 md:mb-12 max-w-3xl mx-auto font-light">Instalamos um motor de vendas de elite na sua operação, libertando você de apagar incêndios diários para finalmente assumir o controle e ditar as regras do mercado.</p>
-            <button onclick="document.querySelector('#estrategia').scrollIntoView({behavior: 'smooth'})" class="group relative bg-carbon border border-purple-500/50 text-champagne px-8 md:px-12 py-4 md:py-5 font-bold uppercase text-[10px] md:text-[11px] tracking-[0.3em] hover:bg-purple-950 transition-all transform hover:scale-105 rounded-full">
+            <h1 class="text-4xl md:text-6xl lg:text-7xl title-font mb-6 md:mb-8 leading-tight font-bold tracking-tight">Vendas não podem ser um <br/><span class="text-cyan-400">jogo de sorte.</span></h1>
+            <p class="text-base md:text-lg lg:text-xl text-white/60 mb-10 md:mb-12 max-w-3xl mx-auto font-light">Instalamos um motor de vendas de elite na sua operação, libertando você de apagar incêndios diários para finalmente assumir o controle e ditar as regras do mercado.</p>
+            <button onclick="document.querySelector('#estrategia').scrollIntoView({behavior: 'smooth'})" class="group relative bg-[#0a0a0c] border border-cyan-500/50 text-cyan-400 px-8 md:px-12 py-4 md:py-5 font-bold uppercase text-[10px] md:text-[11px] tracking-[0.3em] hover:bg-cyan-400 hover:text-black transition-all transform hover:scale-105 rounded-full shadow-[0_0_20px_rgba(0,229,255,0.15)]">
                 Ativar Consultoria Helena
             </button>
         </div>
     </section>
 
+    <!-- ANIMAÇÃO MANIFESTO (VÍDEO INTERATIVO) -->
+    <section class="py-12 lg:py-16 scroll-reveal px-6 relative z-10 bg-black/10">
+        <div class="max-w-5xl mx-auto rounded-3xl overflow-hidden border border-white/10 shadow-[0_0_50px_rgba(0,229,255,0.05)] relative bg-[#05080A]">
+            <div id="stage">
+              <canvas id="c"></canvas>
+              <div id="ui">
+                <div id="scene-label"></div>
+                <div id="caption"></div>
+              </div>
+              <div id="bar"></div>
+              <div id="hint">toque no vídeo para avançar</div>
+              <button id="replay">REPLAY</button>
+            </div>
+        </div>
+    </section>
+
     <!-- MANIFESTO CEO BOMBEIRO -->
-    <section id="manifesto" class="py-24 lg:py-32 bg-neon-gradient relative overflow-hidden scroll-reveal">
+    <section id="manifesto" class="py-24 lg:py-32 relative overflow-hidden scroll-reveal bg-black/20">
         <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 lg:gap-20 items-center relative z-10">
             <div class="space-y-6 md:space-y-8">
-                <h2 class="text-3xl md:text-4xl lg:text-5xl serif text-champagne leading-snug italic">Você não nasceu para carregar esse piano sozinho, CEO.</h2>
-                <div class="h-1 w-16 md:w-24 bg-gradient-to-r from-purple-500 to-transparent"></div>
-                <p class="text-white/90 text-base md:text-lg leading-relaxed font-light italic">"A verdade é dura: se você não estiver na reunião, o contrato não sai. Sua empresa não escala porque hoje o único motor real é a sua energia 24/7."</p>
-                <p class="text-white/70 text-sm md:text-base leading-relaxed">A <span class="logo-viluar text-xs">VILUAR</span> instala processos que transformam o seu talento individual em <strong>performance sistêmica</strong>.</p>
+                <h2 class="text-3xl md:text-4xl lg:text-5xl title-font text-white leading-tight font-bold">Você não nasceu para carregar esse piano sozinho, <span class="text-cyan-400">CEO.</span></h2>
+                <div class="h-1 w-16 md:w-24 bg-gradient-to-r from-cyan-400 to-transparent"></div>
+                <p class="text-white/80 text-base md:text-lg leading-relaxed font-light italic">"A verdade é dura: se você não estiver na reunião, o contrato não sai. Sua empresa não escala porque hoje o único motor real é a sua energia 24/7."</p>
+                <p class="text-white/60 text-sm md:text-base leading-relaxed">A <span class="logo-viluar text-xs text-white">VILUAR</span> instala processos que transformam o seu talento individual em <strong>performance sistêmica</strong>.</p>
             </div>
-            <div class="relative bg-zinc-900/80 backdrop-blur-md p-8 md:p-12 rounded-3xl border border-purple-500/30 shadow-2xl">
-                <h3 class="text-lg md:text-xl serif text-champagne mb-6 md:mb-8 italic">Fim da Era dos Reféns</h3>
-                <ul class="space-y-5 md:space-y-6 text-sm text-white/80">
-                    <li class="flex gap-4"><i data-lucide="shield-check" class="w-6 h-6 text-purple-400 shrink-0"></i> Pare de depender de um único vendedor estrela.</li>
-                    <li class="flex gap-4"><i data-lucide="trending-up" class="w-6 h-6 text-purple-400 shrink-0"></i> Transforme picos de venda em faturamento constante.</li>
-                    <li class="flex gap-4"><i data-lucide="navigation" class="w-6 h-6 text-purple-400 shrink-0"></i> Saia da operação e retome o seu lugar no cockpit estratégico.</li>
+            <div class="relative bg-[#0d0d12]/80 backdrop-blur-md p-8 md:p-12 rounded-3xl border border-white/5 shadow-2xl">
+                <h3 class="text-lg md:text-xl title-font text-white mb-6 md:mb-8 font-bold">Fim da Era dos Reféns</h3>
+                <ul class="space-y-5 md:space-y-6 text-sm text-white/70">
+                    <li class="flex gap-4 items-start"><i data-lucide="shield-check" class="w-5 h-5 text-cyan-400 shrink-0"></i> <span>Pare de depender de um único vendedor estrela.</span></li>
+                    <li class="flex gap-4 items-start"><i data-lucide="trending-up" class="w-5 h-5 text-cyan-400 shrink-0"></i> <span>Transforme picos de venda em faturamento constante.</span></li>
+                    <li class="flex gap-4 items-start"><i data-lucide="navigation" class="w-5 h-5 text-cyan-400 shrink-0"></i> <span>Saia da operação e retome o seu lugar no cockpit estratégico.</span></li>
                 </ul>
             </div>
         </div>
     </section>
 
     <!-- CENTRAL DE COMANDO: PLANOS + HELENA -->
-    <section id="estrategia" class="py-24 lg:py-32 bg-black/40 backdrop-blur-xl scroll-reveal">
+    <section id="estrategia" class="py-24 lg:py-32 bg-[#050508] scroll-reveal border-y border-white/5">
         <div class="max-w-[90rem] mx-auto px-6">
             <div class="text-center mb-12 md:mb-16">
-                <h2 class="text-3xl md:text-4xl lg:text-5xl serif mb-4">Central Estratégica</h2>
-                <p class="text-white/40 font-light italic text-sm md:text-lg">Deixe a Helena diagnosticar o seu cenário ou escolha direto o seu arsenal.</p>
+                <h2 class="text-3xl md:text-4xl lg:text-5xl title-font mb-4 font-bold">Central Estratégica</h2>
+                <p class="text-white/40 font-light text-sm md:text-lg">Deixe a Helena diagnosticar o seu cenário ou escolha direto o seu arsenal.</p>
             </div>
 
             <!-- GRID LADO A LADO -->
@@ -214,84 +245,84 @@
                 <!-- COLUNA ESQUERDA: PLANOS (7 colunas) -->
                 <div class="xl:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-6">
                     <!-- MATILHA -->
-                    <div class="plan-card p-6 md:p-8 rounded-3xl border-white/5">
+                    <div class="plan-card p-6 md:p-8 rounded-3xl">
                         <div>
-                            <div class="text-purple-400 mb-6"><i data-lucide="network" class="w-8 md:w-10 h-8 md:h-10"></i></div>
-                            <h3 class="text-lg md:text-xl serif mb-1">Matilha – Prospecção</h3>
-                            <p class="text-[9px] uppercase tracking-widest text-purple-400/70 mb-6 font-bold italic">Abrimos as portas para você.</p>
-                            <ul class="space-y-3 text-[10px] text-white/60 mb-6">
-                                <li class="flex gap-2"><i data-lucide="check" class="w-3 h-3 text-purple-500 shrink-0"></i> Time de Prospecção Especializado</li>
-                                <li class="flex gap-2"><i data-lucide="check" class="w-3 h-3 text-purple-500 shrink-0"></i> Mapeamento de Território (ICP)</li>
-                                <li class="flex gap-2"><i data-lucide="check" class="w-3 h-3 text-purple-500 shrink-0"></i> Oportunidades Prontas no Funil</li>
+                            <div class="text-white/80 mb-6"><i data-lucide="network" class="w-8 md:w-10 h-8 md:h-10"></i></div>
+                            <h3 class="text-lg md:text-xl title-font mb-1 font-bold">Matilha</h3>
+                            <p class="text-[9px] uppercase tracking-widest text-cyan-400 mb-6 font-bold">Motor de Prospecção</p>
+                            <ul class="space-y-3 text-[11px] text-white/60 mb-6">
+                                <li class="flex gap-3 items-center"><i data-lucide="check" class="w-3 h-3 text-cyan-400 shrink-0"></i> Time Especializado</li>
+                                <li class="flex gap-3 items-center"><i data-lucide="check" class="w-3 h-3 text-cyan-400 shrink-0"></i> Mapeamento ICP</li>
+                                <li class="flex gap-3 items-center"><i data-lucide="check" class="w-3 h-3 text-cyan-400 shrink-0"></i> Oportunidades no Funil</li>
                             </ul>
                         </div>
-                        <div class="mt-6 md:mt-8"><a href="https://wa.me/5511993606619?text=Olá!%20Quero%20conhecer%20o%20plano%20MATILHA." target="_blank" class="w-full block text-center py-3 md:py-4 text-[10px] uppercase font-bold rounded-2xl btn-platinum">Iniciar Prospecção</a></div>
+                        <div class="mt-6 md:mt-8"><a href="https://wa.me/5511993606619?text=Olá!%20Quero%20conhecer%20o%20plano%20MATILHA." target="_blank" class="w-full block text-center py-3 md:py-4 text-[10px] uppercase font-bold rounded-xl btn-platinum">Iniciar Prospecção</a></div>
                     </div>
 
                     <!-- HUNTER -->
-                    <div class="plan-card p-6 md:p-8 rounded-3xl border-purple-500/30 bg-purple-900/10 shadow-lg relative">
-                        <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-purple-600 px-4 py-1 text-[8px] uppercase font-extrabold rounded-full">Elite</div>
+                    <div class="plan-card p-6 md:p-8 rounded-3xl border-cyan-500/20 bg-cyan-900/5 relative">
+                        <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-cyan-400 text-black px-4 py-1 text-[8px] uppercase font-extrabold rounded-full">Elite</div>
                         <div>
-                            <div class="text-purple-300 mb-6"><i data-lucide="target" class="w-8 md:w-10 h-8 md:h-10"></i></div>
-                            <h3 class="text-lg md:text-xl serif mb-1">Hunter – Fechamento</h3>
-                            <p class="text-[9px] uppercase tracking-widest text-purple-300 mb-6 font-bold italic">Assumimos a linha de frente.</p>
-                            <ul class="space-y-3 text-[10px] text-white/80 mb-6">
-                                <li class="flex gap-2"><i data-lucide="check" class="w-3 h-3 text-purple-300 shrink-0"></i> Comercial Terceirizado Completo</li>
-                                <li class="flex gap-2"><i data-lucide="check" class="w-3 h-3 text-purple-300 shrink-0"></i> Venda Consultiva (Trusted Advisor)</li>
-                                <li class="flex gap-2"><i data-lucide="check" class="w-3 h-3 text-purple-300 shrink-0"></i> Gestão Ativa (Zero Leads Frios)</li>
+                            <div class="text-cyan-400 mb-6"><i data-lucide="target" class="w-8 md:w-10 h-8 md:h-10"></i></div>
+                            <h3 class="text-lg md:text-xl title-font mb-1 font-bold text-white">Hunter</h3>
+                            <p class="text-[9px] uppercase tracking-widest text-cyan-400 mb-6 font-bold">Máquina de Fechamento</p>
+                            <ul class="space-y-3 text-[11px] text-white/80 mb-6">
+                                <li class="flex gap-3 items-center"><i data-lucide="check" class="w-3 h-3 text-cyan-400 shrink-0"></i> Comercial Terceirizado</li>
+                                <li class="flex gap-3 items-center"><i data-lucide="check" class="w-3 h-3 text-cyan-400 shrink-0"></i> Venda Consultiva</li>
+                                <li class="flex gap-3 items-center"><i data-lucide="check" class="w-3 h-3 text-cyan-400 shrink-0"></i> Gestão Ativa (Zero Leads Frios)</li>
                             </ul>
                         </div>
-                        <div class="mt-6 md:mt-8"><a href="https://wa.me/5511993606619?text=Olá!%20Quero%20ativar%20a%20máquina%20HUNTER." target="_blank" class="w-full block text-center py-3 md:py-4 text-[10px] uppercase font-bold rounded-2xl btn-hunter">Começar a Caça</a></div>
+                        <div class="mt-6 md:mt-8"><a href="https://wa.me/5511993606619?text=Olá!%20Quero%20ativar%20a%20máquina%20HUNTER." target="_blank" class="w-full block text-center py-3 md:py-4 text-[10px] uppercase font-bold rounded-xl btn-hunter">Começar a Caça</a></div>
                     </div>
 
                     <!-- ALPHA -->
-                    <div class="plan-card p-6 md:p-8 rounded-3xl border-white/5">
+                    <div class="plan-card p-6 md:p-8 rounded-3xl">
                         <div>
-                            <div class="text-purple-400 mb-6"><i data-lucide="shield-check" class="w-8 md:w-10 h-8 md:h-10"></i></div>
-                            <h3 class="text-lg md:text-xl serif mb-1">Alpha – Dominação</h3>
-                            <p class="text-[9px] uppercase tracking-widest text-purple-400/70 mb-6 font-bold italic">Liderança absoluta do setor.</p>
-                            <ul class="space-y-3 text-[10px] text-white/60 mb-6">
-                                <li class="flex gap-2"><i data-lucide="check" class="w-3 h-3 text-purple-500 shrink-0"></i> Consultoria Estratégica Enterprise</li>
-                                <li class="flex gap-2"><i data-lucide="check" class="w-3 h-3 text-purple-500 shrink-0"></i> Expansão de Mercado e Territórios</li>
-                                <li class="flex gap-2"><i data-lucide="check" class="w-3 h-3 text-purple-500 shrink-0"></i> Inteligência de Dados e Expansão</li>
+                            <div class="text-white/80 mb-6"><i data-lucide="shield-check" class="w-8 md:w-10 h-8 md:h-10"></i></div>
+                            <h3 class="text-lg md:text-xl title-font mb-1 font-bold">Alpha</h3>
+                            <p class="text-[9px] uppercase tracking-widest text-cyan-400 mb-6 font-bold">Estratégia & Dominação</p>
+                            <ul class="space-y-3 text-[11px] text-white/60 mb-6">
+                                <li class="flex gap-3 items-center"><i data-lucide="check" class="w-3 h-3 text-cyan-400 shrink-0"></i> Consultoria Enterprise</li>
+                                <li class="flex gap-3 items-center"><i data-lucide="check" class="w-3 h-3 text-cyan-400 shrink-0"></i> Expansão de Mercado</li>
+                                <li class="flex gap-3 items-center"><i data-lucide="check" class="w-3 h-3 text-cyan-400 shrink-0"></i> Inteligência de Dados</li>
                             </ul>
                         </div>
-                        <div class="mt-6 md:mt-8"><a href="https://wa.me/5511993606619?text=Olá!%20Tenho%20interesse%20no%20plano%20ALPHA%20para%20dominação." target="_blank" class="w-full block text-center py-3 md:py-4 text-[10px] uppercase font-bold rounded-2xl btn-platinum">Dominar Território</a></div>
+                        <div class="mt-6 md:mt-8"><a href="https://wa.me/5511993606619?text=Olá!%20Tenho%20interesse%20no%20plano%20ALPHA%20para%20dominação." target="_blank" class="w-full block text-center py-3 md:py-4 text-[10px] uppercase font-bold rounded-xl btn-platinum">Dominar Território</a></div>
                     </div>
 
                     <!-- APEX -->
-                    <div class="plan-card p-6 md:p-8 rounded-3xl border-champagne/20">
+                    <div class="plan-card p-6 md:p-8 rounded-3xl border-white/10">
                         <div>
-                            <div class="text-champagne mb-6"><i data-lucide="gem" class="w-8 md:w-10 h-8 md:h-10"></i></div>
-                            <h3 class="text-lg md:text-xl serif mb-1 text-champagne">Apex – O Topo</h3>
-                            <p class="text-[9px] uppercase tracking-widest text-champagne/60 mb-6 font-bold italic">Soluções sob medida para o império.</p>
-                            <ul class="space-y-3 text-[10px] text-white/60 mb-6">
-                                <li class="flex gap-2"><i data-lucide="check" class="w-3 h-3 text-champagne shrink-0"></i> Arquitetura Comercial Exclusiva</li>
-                                <li class="flex gap-2"><i data-lucide="check" class="w-3 h-3 text-champagne shrink-0"></i> Projetos de Alto Impacto e M&A</li>
-                                <li class="flex gap-2"><i data-lucide="check" class="w-3 h-3 text-champagne shrink-0"></i> Acesso direto ao Core Board VILUAR</li>
+                            <div class="text-white mb-6"><i data-lucide="gem" class="w-8 md:w-10 h-8 md:h-10"></i></div>
+                            <h3 class="text-lg md:text-xl title-font mb-1 font-bold text-white">Apex</h3>
+                            <p class="text-[9px] uppercase tracking-widest text-white/60 mb-6 font-bold">O Topo da Estratégia</p>
+                            <ul class="space-y-3 text-[11px] text-white/60 mb-6">
+                                <li class="flex gap-3 items-center"><i data-lucide="check" class="w-3 h-3 text-white shrink-0"></i> Arquitetura Exclusiva</li>
+                                <li class="flex gap-3 items-center"><i data-lucide="check" class="w-3 h-3 text-white shrink-0"></i> Projetos de M&A</li>
+                                <li class="flex gap-3 items-center"><i data-lucide="check" class="w-3 h-3 text-white shrink-0"></i> Acesso ao Core Board</li>
                             </ul>
                         </div>
-                        <div class="mt-6 md:mt-8"><a href="https://wa.me/5511993606619?text=Olá!%20Solicito%20um%20projeto%20APEX%20lendário." target="_blank" class="w-full block text-center py-3 md:py-4 text-[10px] md:text-[11px] uppercase font-black rounded-2xl btn-apex-gold">Solicitar Projeto APEX</a></div>
+                        <div class="mt-6 md:mt-8"><a href="https://wa.me/5511993606619?text=Olá!%20Solicito%20um%20projeto%20APEX%20lendário." target="_blank" class="w-full block text-center py-3 md:py-4 text-[10px] md:text-[11px] uppercase font-black rounded-xl btn-apex-cyan">Solicitar Projeto APEX</a></div>
                     </div>
                 </div>
 
                 <!-- COLUNA DIREITA: HELENA (5 colunas, STICKY) -->
                 <div class="xl:col-span-5 sticky top-20 xl:top-28 mt-8 xl:mt-0 z-20">
                     <div id="chat-box" class="helena-container rounded-[30px] md:rounded-[40px] p-6 md:p-8 min-h-[460px] md:min-h-[520px] flex flex-col justify-between border relative">
-                        <div class="absolute -top-8 left-1/2 -translate-x-1/2 w-14 md:w-16 h-14 md:h-16 rounded-full bg-purple-950 border border-purple-500/40 flex items-center justify-center z-20 shadow-lg">
-                            <i data-lucide="sparkles" class="text-champagne w-6 md:w-8 h-6 md:h-8"></i>
+                        <div class="absolute -top-8 left-1/2 -translate-x-1/2 w-14 md:w-16 h-14 md:h-16 rounded-full bg-[#0d0d12] border border-cyan-500/40 flex items-center justify-center z-20 shadow-[0_0_20px_rgba(0,229,255,0.2)]">
+                            <i data-lucide="crosshair" class="text-cyan-400 w-6 md:w-8 h-6 md:h-8"></i>
                         </div>
                         
                         <div class="text-center mb-6 mt-4">
-                            <h3 class="text-lg md:text-xl serif text-champagne">Helena</h3>
-                            <p class="text-[9px] md:text-[10px] uppercase tracking-widest text-purple-400">Estrategista VILUAR</p>
+                            <h3 class="text-lg md:text-xl title-font text-white font-bold">Helena</h3>
+                            <p class="text-[9px] md:text-[10px] uppercase tracking-widest text-cyan-400 font-semibold mt-1">Estrategista VILUAR</p>
                         </div>
 
-                        <div id="messages" class="space-y-4 md:space-y-6 text-sm overflow-y-auto pb-6 max-h-[280px] md:max-h-[320px] custom-scrollbar flex-1">
-                            <div class="flex gap-4 animate-fade-in"><div class="flex-1"><div class="text-white/90 bg-white/10 border border-white/10 p-5 md:p-6 rounded-2xl md:rounded-3xl rounded-tl-none backdrop-blur-md shadow-lg">
-                                <span class="text-purple-400 font-bold italic block mb-2 text-[11px] md:text-xs">Helena diz:</span>
+                        <div id="messages" class="space-y-4 md:space-y-5 text-sm overflow-y-auto pb-6 max-h-[280px] md:max-h-[320px] custom-scrollbar flex-1 font-light">
+                            <div class="flex gap-4 animate-fade-in"><div class="flex-1"><div class="text-white/90 bg-white/5 border border-white/5 p-5 md:p-6 rounded-2xl md:rounded-3xl rounded-tl-none backdrop-blur-md">
+                                <span class="text-cyan-400 font-bold uppercase tracking-widest block mb-2 text-[9px]">Helena diz:</span>
                                 Oi! Eu sou a Helena. <br><br>
-                                Se você está em dúvida sobre o plano, eu posso desenhar a sua estratégia. <strong>Qual é o seu nome?</strong>
+                                Se você está em dúvida sobre qual o melhor movimento, eu posso desenhar a sua estratégia agora mesmo. <strong class="font-semibold text-white">Qual é o seu nome?</strong>
                             </div></div></div>
                         </div>
                         
@@ -302,9 +333,9 @@
                             </div>
                             
                             <!-- INPUT DE TEXTO -->
-                            <div id="text-input-container" class="chat-input-wrapper flex items-center bg-white/5 border border-white/10 rounded-2xl p-1">
+                            <div id="text-input-container" class="chat-input-wrapper flex items-center">
                                 <input type="text" id="user-text-input" class="chat-input" placeholder="Digite seu nome..." onkeypress="if(event.key === 'Enter') sendCustomMessage()">
-                                <button onclick="sendCustomMessage()" class="p-2 text-purple-400 hover:text-white transition"><i data-lucide="send" class="w-5 h-5"></i></button>
+                                <button onclick="sendCustomMessage()" class="p-2 text-cyan-400 hover:text-white transition"><i data-lucide="send" class="w-5 h-5"></i></button>
                             </div>
                         </div>
                     </div>
@@ -315,14 +346,14 @@
     </section>
 
     <!-- XEQUE-MATE MANIFESTO FINAL -->
-    <section class="py-24 lg:py-32 scroll-reveal text-center px-6">
+    <section class="py-24 lg:py-32 scroll-reveal text-center px-6 bg-black/20">
         <div class="max-w-4xl mx-auto">
-            <h2 class="text-2xl md:text-4xl lg:text-5xl serif italic text-champagne mb-8 md:mb-12 leading-snug">"Conexão sem valor não é negócio, é <span class="text-purple-500">ruído.</span>"</h2>
-            <p class="text-base md:text-lg text-white/70 mb-8 md:mb-10 leading-relaxed font-light max-w-3xl mx-auto">
-                Na <span class="logo-viluar text-sm">VILUAR</span>, nós não estamos aqui para aumentar o barulho ou encher o seu CRM com nomes vazios. Nós estamos aqui para construir pontes que geram lucro, escala e liberdade para você liderar.
+            <h2 class="text-2xl md:text-4xl lg:text-5xl title-font text-white mb-8 md:mb-12 leading-snug font-bold">"Conexão sem valor não é negócio, é <span class="text-cyan-400">ruído.</span>"</h2>
+            <p class="text-base md:text-lg text-white/60 mb-8 md:mb-10 leading-relaxed font-light max-w-3xl mx-auto">
+                Na <span class="logo-viluar text-sm font-bold text-white">VILUAR</span>, nós não estamos aqui para aumentar o barulho ou encher o seu CRM com nomes vazios. Nós estamos aqui para construir pontes que geram lucro, escala e liberdade para você liderar.
             </p>
-            <p class="text-lg md:text-xl font-bold text-white mb-10 md:mb-12 italic">Se você cansou do ruído e está pronto para o próximo nível, o seu lugar é na matilha.</p>
-            <a href="https://wa.me/5511993606619?text=Olá!%20Gostaria%20de%20solicitar%20um%20contato%20com%20a%20VILUAR." target="_blank" class="inline-block bg-carbon border border-purple-500/50 text-champagne px-12 md:px-16 py-5 md:py-6 font-black uppercase text-[10px] md:text-[12px] tracking-[0.4em] rounded-full hover:bg-purple-950 transition-all shadow-2xl">
+            <p class="text-lg md:text-xl font-normal text-white mb-10 md:mb-12">Se você cansou do ruído e está pronto para o próximo nível, o seu lugar é na matilha.</p>
+            <a href="https://wa.me/5511993606619?text=Olá!%20Gostaria%20de%20solicitar%20um%20contato%20com%20a%20VILUAR." target="_blank" class="inline-block bg-white text-black px-12 md:px-16 py-5 md:py-6 font-bold uppercase text-[10px] md:text-[11px] tracking-[0.3em] rounded-full hover:bg-cyan-400 transition-all shadow-[0_0_30px_rgba(0,229,255,0.1)]">
                 Solicitar Contato
             </a>
         </div>
@@ -331,37 +362,37 @@
     <!-- MAPA DA VITÓRIA -->
     <section class="py-24 lg:py-32 scroll-reveal px-6">
         <div class="max-w-5xl mx-auto text-center">
-            <h2 class="text-3xl md:text-4xl lg:text-5xl serif mb-16 md:mb-20">Mapa da Vitória: Sua Jornada</h2>
+            <h2 class="text-3xl md:text-4xl lg:text-5xl title-font mb-16 md:mb-20 font-bold">Mapa da Vitória</h2>
             <div class="victory-path text-sm md:text-base">
                 <div class="victory-step md:flex items-start md:gap-12 text-left md:text-right md:flex-row-reverse relative">
                     <div class="step-dot"></div>
                     <div class="flex-1 mobile-step-content mb-8 md:mb-0 md:pr-16">
-                        <h3 class="text-lg md:text-xl font-bold text-champagne mb-2">Reconhecimento de Terreno</h3>
-                        <p class="text-white/50">Mapeamos seu ICP e onde ele se esconde dos amadores.</p>
+                        <h3 class="text-lg md:text-xl title-font font-bold text-white mb-2">Reconhecimento de Terreno</h3>
+                        <p class="text-white/50 font-light">Mapeamos seu ICP e onde ele se esconde dos amadores.</p>
                     </div>
                     <div class="flex-1 hidden md:block"></div>
                 </div>
                 <div class="victory-step md:flex items-start md:gap-12 text-left relative">
                     <div class="step-dot"></div>
                     <div class="flex-1 mobile-step-content mb-8 md:mb-0 md:pl-16">
-                        <h3 class="text-lg md:text-xl font-bold text-champagne mb-2">Setup da Máquina</h3>
-                        <p class="text-white/50">Configuramos a estrutura e o time para abrir portas impossíveis.</p>
+                        <h3 class="text-lg md:text-xl title-font font-bold text-white mb-2">Setup da Máquina</h3>
+                        <p class="text-white/50 font-light">Configuramos a estrutura e o time para abrir portas impossíveis.</p>
                     </div>
                     <div class="flex-1 hidden md:block"></div>
                 </div>
                 <div class="victory-step md:flex items-start md:gap-12 text-left md:text-right md:flex-row-reverse relative">
                     <div class="step-dot"></div>
                     <div class="flex-1 mobile-step-content mb-8 md:mb-0 md:pr-16">
-                        <h3 class="text-lg md:text-xl font-bold text-champagne mb-2">Invasão e Caça</h3>
-                        <p class="text-white/50">Operação ativa e geração de valor cirúrgica em escala real.</p>
+                        <h3 class="text-lg md:text-xl title-font font-bold text-white mb-2">Invasão e Caça</h3>
+                        <p class="text-white/50 font-light">Operação ativa e geração de valor cirúrgica em escala real.</p>
                     </div>
                     <div class="flex-1 hidden md:block"></div>
                 </div>
                 <div class="victory-step md:flex items-start md:gap-12 text-left relative">
                     <div class="step-dot"></div>
                     <div class="flex-1 mobile-step-content md:pl-16">
-                        <h3 class="text-lg md:text-xl font-bold text-champagne mb-2 text-purple-400">Extração de Valor</h3>
-                        <p class="text-white/50">Reuniões e ROI na mesa. Você volta a ser o estrategista.</p>
+                        <h3 class="text-lg md:text-xl title-font font-bold text-cyan-400 mb-2">Extração de Valor</h3>
+                        <p class="text-white/50 font-light">Reuniões e ROI na mesa. Você volta a ser o estrategista.</p>
                     </div>
                     <div class="flex-1 hidden md:block"></div>
                 </div>
@@ -370,28 +401,28 @@
     </section>
 
     <!-- FAQ DE ELITE -->
-    <section class="py-24 lg:py-32 bg-black/20 scroll-reveal px-6">
+    <section class="py-24 lg:py-32 bg-[#050508] border-t border-white/5 scroll-reveal px-6">
         <div class="max-w-3xl mx-auto">
-            <div class="text-center mb-12 md:mb-16"><h2 class="text-3xl md:text-4xl serif italic">O que os Estrategistas perguntam</h2></div>
-            <div class="faq-container">
+            <div class="text-center mb-12 md:mb-16"><h2 class="text-3xl md:text-4xl title-font font-bold">O que os Estrategistas perguntam</h2></div>
+            <div class="faq-container font-light">
                 <div class="faq-item" onclick="this.classList.toggle('active')">
-                    <div class="faq-question">1. A VILUAR serve para o meu nicho? <i data-lucide="chevron-down"></i></div>
+                    <div class="faq-question">1. A VILUAR serve para o meu nicho? <i data-lucide="chevron-down" class="w-4 h-4"></i></div>
                     <div class="faq-answer">Se você vende B2B e busca escala, a resposta é sim. Vendemos acesso aos decisores do seu mercado.</div>
                 </div>
                 <div class="faq-item" onclick="this.classList.toggle('active')">
-                    <div class="faq-question">2. Qual a diferença de uma agência de marketing? <i data-lucide="chevron-down"></i></div>
+                    <div class="faq-question">2. Qual a diferença de uma agência de marketing? <i data-lucide="chevron-down" class="w-4 h-4"></i></div>
                     <div class="faq-answer">Agências trazem cliques. A VILUAR traz reuniões, contratos e gestão comercial ativa. Somos seu braço armado, não vitrine.</div>
                 </div>
                 <div class="faq-item" onclick="this.classList.toggle('active')">
-                    <div class="faq-question">3. Em quanto tempo vejo resultados? <i data-lucide="chevron-down"></i></div>
+                    <div class="faq-question">3. Em quanto tempo vejo resultados? <i data-lucide="chevron-down" class="w-4 h-4"></i></div>
                     <div class="faq-answer">Geralmente entre 15 a 30 dias de operação ativa, dependendo do seu ciclo comercial.</div>
                 </div>
                 <div class="faq-item" onclick="this.classList.toggle('active')">
-                    <div class="faq-question">4. Vou ter que gerenciar o time da VILUAR? <i data-lucide="chevron-down"></i></div>
+                    <div class="faq-question">4. Vou ter que gerenciar o time da VILUAR? <i data-lucide="chevron-down" class="w-4 h-4"></i></div>
                     <div class="faq-answer">Zero. A gestão de pessoas e tecnologia é nossa. Você gerencia o resultado final: o seu ROI.</div>
                 </div>
                 <div class="faq-item" onclick="this.classList.toggle('active')">
-                    <div class="faq-question">5. Posso cancelar se não me adaptar? <i data-lucide="chevron-down"></i></div>
+                    <div class="faq-question">5. Posso cancelar se não me adaptar? <i data-lucide="chevron-down" class="w-4 h-4"></i></div>
                     <div class="faq-answer">Sim. Trabalhamos com parcerias transparentes. Se a máquina não fizer sentido, o caminho é livre para ambos.</div>
                 </div>
             </div>
@@ -399,10 +430,10 @@
     </section>
 
     <!-- FOOTER -->
-    <footer class="py-16 md:py-20 border-t border-white/10 bg-black/60 backdrop-blur-xl px-6">
+    <footer class="py-16 md:py-20 border-t border-white/5 bg-[#030305] px-6">
         <div class="max-w-[90rem] mx-auto flex flex-col md:flex-row justify-between items-center gap-6 md:gap-10">
-            <div class="brand-container items-center md:items-start"><div class="logo-viluar text-xl md:text-2xl italic">VILUAR</div><div class="tagline-viluar">Conexão que gera valor</div></div>
-            <p class="text-white/30 text-[9px] md:text-[10px] uppercase tracking-[0.5em] text-center">&copy; 2026 Viluar Group. 11 99360-6619</p>
+            <div class="brand-container items-center md:items-start"><div class="logo-viluar text-xl md:text-2xl">VILUAR</div><div class="tagline-viluar text-white/50">Conexão que gera valor</div></div>
+            <p class="text-white/20 text-[9px] md:text-[10px] uppercase tracking-[0.5em] text-center font-bold">&copy; 2026 Viluar Group. 11 99360-6619</p>
         </div>
     </footer>
 
@@ -436,7 +467,7 @@
             else if (step === 2) userAnswers.pain = displayVal; 
             else if (step === 3) userAnswers.goal = type;
 
-            messages.innerHTML += `<div class="flex justify-end animate-fade-in"><div class="bg-purple-900/40 p-4 rounded-3xl rounded-tr-none text-white/90 border border-purple-500/30 max-w-[90%] backdrop-blur-md text-xs">${displayVal}</div></div>`;
+            messages.innerHTML += `<div class="flex justify-end animate-fade-in"><div class="bg-cyan-900/20 p-4 rounded-3xl rounded-tr-none text-cyan-50 border border-cyan-500/20 max-w-[90%] backdrop-blur-md text-xs font-medium">${displayVal}</div></div>`;
             messages.scrollTop = messages.scrollHeight;
             
             const tid = 't-' + Date.now();
@@ -450,12 +481,12 @@
                     inputContainer.style.display = 'none';
                     options.style.display = 'grid';
 
-                    messages.innerHTML += `<div class="animate-fade-in"><div class="text-white/90 bg-white/10 border border-white/10 p-5 md:p-6 rounded-3xl rounded-tl-none backdrop-blur-md shadow-lg"><span class="text-purple-400 font-bold italic block mb-2 text-xs">Helena diz:</span>Muito prazer, ${userAnswers.name}! Toda operação tem seus desafios.<br><br><strong>Em qual destes setores a sua empresa atua?</strong></div></div>`;
+                    messages.innerHTML += `<div class="animate-fade-in"><div class="text-white/90 bg-white/5 border border-white/5 p-5 md:p-6 rounded-3xl rounded-tl-none backdrop-blur-md shadow-lg"><span class="text-cyan-400 font-bold uppercase tracking-widest block mb-2 text-[9px]">Helena diz:</span>Muito prazer, ${userAnswers.name}! Toda operação tem seus desafios.<br><br><strong class="text-white font-semibold">Em qual destes setores a sua empresa atua?</strong></div></div>`;
                     
                     options.innerHTML = `
-                        <button onclick="nextStep('Serviços B2B / Consultoria', 'B2B')" class="p-3 bg-purple-900/20 border border-purple-500/20 hover:border-champagne transition rounded-xl text-[10px] text-left group backdrop-blur-md font-bold uppercase tracking-wider">Serviços B2B</button>
-                        <button onclick="nextStep('Tecnologia / SaaS', 'Tech')" class="p-3 bg-purple-900/20 border border-purple-500/20 hover:border-champagne transition rounded-xl text-[10px] text-left group backdrop-blur-md font-bold uppercase tracking-wider">Tecnologia / SaaS</button>
-                        <button onclick="nextStep('Indústria / Físico', 'Fisico')" class="p-3 bg-purple-900/20 border border-purple-500/20 hover:border-champagne transition rounded-xl text-[10px] text-left group backdrop-blur-md font-bold uppercase tracking-wider">Indústria / Físico</button>
+                        <button onclick="nextStep('Serviços B2B / Consultoria', 'B2B')" class="p-3 bg-white/5 border border-white/10 hover:border-cyan-400 hover:text-cyan-400 transition rounded-xl text-[10px] text-left group font-bold uppercase tracking-wider text-white/70">Serviços B2B</button>
+                        <button onclick="nextStep('Tecnologia / SaaS', 'Tech')" class="p-3 bg-white/5 border border-white/10 hover:border-cyan-400 hover:text-cyan-400 transition rounded-xl text-[10px] text-left group font-bold uppercase tracking-wider text-white/70">Tecnologia / SaaS</button>
+                        <button onclick="nextStep('Indústria / Físico', 'Fisico')" class="p-3 bg-white/5 border border-white/10 hover:border-cyan-400 hover:text-cyan-400 transition rounded-xl text-[10px] text-left group font-bold uppercase tracking-wider text-white/70">Indústria / Físico</button>
                     `;
                     step = 1;
 
@@ -466,31 +497,31 @@
                     if (userAnswers.sector === 'B2B') {
                         reaction = 'No B2B, acesso a quem assina o cheque é tudo.';
                         botoesDor = `
-                            <button onclick="nextStep('Não chego nos decisores', 'Matilha')" class="p-3 bg-purple-900/20 border border-purple-500/20 hover:border-champagne transition rounded-xl text-[10px] text-left group backdrop-blur-md font-bold uppercase tracking-wider">Não chego nos decisores</button>
-                            <button onclick="nextStep('Ciclo longo / Proposta travada', 'Hunter')" class="p-3 bg-purple-900/20 border border-purple-500/20 hover:border-champagne transition rounded-xl text-[10px] text-left group backdrop-blur-md font-bold uppercase tracking-wider">Propostas não convertem</button>`;
+                            <button onclick="nextStep('Não chego nos decisores', 'Matilha')" class="p-3 bg-white/5 border border-white/10 hover:border-cyan-400 hover:text-cyan-400 transition rounded-xl text-[10px] text-left font-bold uppercase tracking-wider text-white/70">Não chego nos decisores</button>
+                            <button onclick="nextStep('Ciclo longo / Proposta travada', 'Hunter')" class="p-3 bg-white/5 border border-white/10 hover:border-cyan-400 hover:text-cyan-400 transition rounded-xl text-[10px] text-left font-bold uppercase tracking-wider text-white/70">Propostas não convertem</button>`;
                     } else if (userAnswers.sector === 'Tech') {
                         reaction = 'Em Tech, volume qualificado é o coração da escala.';
                         botoesDor = `
-                            <button onclick="nextStep('Leads desqualificados', 'Matilha')" class="p-3 bg-purple-900/20 border border-purple-500/20 hover:border-champagne transition rounded-xl text-[10px] text-left group backdrop-blur-md font-bold uppercase tracking-wider">Leads desqualificados</button>
-                            <button onclick="nextStep('Sócios presos nas vendas', 'Hunter')" class="p-3 bg-purple-900/20 border border-purple-500/20 hover:border-champagne transition rounded-xl text-[10px] text-left group backdrop-blur-md font-bold uppercase tracking-wider">Founder preso nas Demos</button>`;
+                            <button onclick="nextStep('Leads desqualificados', 'Matilha')" class="p-3 bg-white/5 border border-white/10 hover:border-cyan-400 hover:text-cyan-400 transition rounded-xl text-[10px] text-left font-bold uppercase tracking-wider text-white/70">Leads desqualificados</button>
+                            <button onclick="nextStep('Sócios presos nas vendas', 'Hunter')" class="p-3 bg-white/5 border border-white/10 hover:border-cyan-400 hover:text-cyan-400 transition rounded-xl text-[10px] text-left font-bold uppercase tracking-wider text-white/70">Founder preso nas Demos</button>`;
                     } else {
                         reaction = 'Na indústria, processos blindados separam os líderes dos amadores.';
                         botoesDor = `
-                            <button onclick="nextStep('Equipe reativa / Acomodada', 'Hunter')" class="p-3 bg-purple-900/20 border border-purple-500/20 hover:border-champagne transition rounded-xl text-[10px] text-left group backdrop-blur-md font-bold uppercase tracking-wider">Equipe comercial reativa</button>
-                            <button onclick="nextStep('Faturamento sem previsibilidade', 'Alpha')" class="p-3 bg-purple-900/20 border border-purple-500/20 hover:border-champagne transition rounded-xl text-[10px] text-left group backdrop-blur-md font-bold uppercase tracking-wider">Falta de previsibilidade</button>`;
+                            <button onclick="nextStep('Equipe reativa / Acomodada', 'Hunter')" class="p-3 bg-white/5 border border-white/10 hover:border-cyan-400 hover:text-cyan-400 transition rounded-xl text-[10px] text-left font-bold uppercase tracking-wider text-white/70">Equipe comercial reativa</button>
+                            <button onclick="nextStep('Faturamento sem previsibilidade', 'Alpha')" class="p-3 bg-white/5 border border-white/10 hover:border-cyan-400 hover:text-cyan-400 transition rounded-xl text-[10px] text-left font-bold uppercase tracking-wider text-white/70">Falta de previsibilidade</button>`;
                     }
 
-                    messages.innerHTML += `<div class="animate-fade-in"><div class="text-white/90 bg-white/10 border border-white/10 p-5 md:p-6 rounded-3xl rounded-tl-none backdrop-blur-md shadow-lg"><span class="text-purple-400 font-bold italic block mb-2 text-xs">Helena diz:</span>${reaction} <br><br><strong>Onde o processo está travando mais na sua empresa hoje?</strong></div></div>`;
+                    messages.innerHTML += `<div class="animate-fade-in"><div class="text-white/90 bg-white/5 border border-white/5 p-5 md:p-6 rounded-3xl rounded-tl-none backdrop-blur-md shadow-lg"><span class="text-cyan-400 font-bold uppercase tracking-widest block mb-2 text-[9px]">Helena diz:</span>${reaction} <br><br><strong class="text-white font-semibold">Onde o processo está travando mais na sua empresa hoje?</strong></div></div>`;
                     options.innerHTML = botoesDor;
                     step = 2;
 
                 } else if (step === 2) {
                     userAnswers.recommendedPlan = type; 
 
-                    messages.innerHTML += `<div class="animate-fade-in"><div class="text-white/90 bg-white/10 border border-white/10 p-5 md:p-6 rounded-3xl rounded-tl-none backdrop-blur-md shadow-lg"><span class="text-purple-400 font-bold italic block mb-2 text-xs">Helena diz:</span>Entendido, ${userAnswers.name}. <br><br>Para fecharmos seu mapa: <strong>qual é a sua grande meta para os próximos meses?</strong></div></div>`;
+                    messages.innerHTML += `<div class="animate-fade-in"><div class="text-white/90 bg-white/5 border border-white/5 p-5 md:p-6 rounded-3xl rounded-tl-none backdrop-blur-md shadow-lg"><span class="text-cyan-400 font-bold uppercase tracking-widest block mb-2 text-[9px]">Helena diz:</span>Entendido, ${userAnswers.name}. <br><br>Para fecharmos seu mapa: <strong class="text-white font-semibold">qual é a sua grande meta para os próximos meses?</strong></div></div>`;
                     options.innerHTML = `
-                        <button onclick="nextStep('Acelerar volume e fechar mais', 'Escala')" class="p-3 bg-white/5 border border-white/10 hover:border-champagne transition rounded-xl text-[10px] text-left italic backdrop-blur-md font-bold uppercase tracking-wider">Acelerar faturamento</button>
-                        <button onclick="nextStep('Liderar o mercado', 'Dominio')" class="p-3 bg-white/5 border border-white/10 hover:border-champagne transition rounded-xl text-[10px] text-left italic backdrop-blur-md font-bold uppercase tracking-wider">Domínio Absoluto do Setor</button>`;
+                        <button onclick="nextStep('Acelerar volume e fechar mais', 'Escala')" class="p-3 bg-white/5 border border-white/10 hover:border-cyan-400 hover:text-cyan-400 transition rounded-xl text-[10px] text-left font-bold uppercase tracking-wider text-white/70">Acelerar faturamento</button>
+                        <button onclick="nextStep('Liderar o mercado', 'Dominio')" class="p-3 bg-white/5 border border-white/10 hover:border-cyan-400 hover:text-cyan-400 transition rounded-xl text-[10px] text-left font-bold uppercase tracking-wider text-white/70">Domínio Absoluto do Setor</button>`;
                     step = 3;
 
                 } else {
@@ -502,14 +533,305 @@
 
                     const wa = encodeURIComponent(`Olá! Meu nome é ${userAnswers.name}.\n\nA Helena fez meu diagnóstico na VILUAR:\n- Setor: ${userAnswers.sector}\n- Gargalo Principal: ${userAnswers.pain}\n- Ambição: ${userAnswers.goal === 'Escala' ? 'Escalar Faturamento' : 'Liderança de Mercado'}\n\nA indicação da IA foi o plano *${userAnswers.recommendedPlan.toUpperCase()}*. Faz sentido conversarmos?`);
                     
-                    messages.innerHTML += `<div class="animate-fade-in"><div class="text-white/90 leading-relaxed bg-purple-900/30 border border-purple-500/40 p-6 md:p-8 rounded-3xl rounded-tl-none shadow-lg backdrop-blur-lg"><span class="text-champagne font-bold italic block mb-3 text-base md:text-lg">Veredito VILUAR</span>Pelo seu cenário, a estrutura ideal para escalar em paz é o plano <strong class="text-champagne">${userAnswers.recommendedPlan.toUpperCase()}</strong>. Dá uma olhada nas opções aqui ao lado.<br><br>Faz sentido te conectar com um especialista da equipe?</div></div>`;
+                    messages.innerHTML += `<div class="animate-fade-in"><div class="text-white/90 leading-relaxed bg-cyan-900/10 border border-cyan-500/20 p-6 md:p-8 rounded-3xl rounded-tl-none shadow-lg backdrop-blur-lg"><span class="text-cyan-400 title-font font-bold block mb-3 text-base md:text-lg">Veredito VILUAR</span>Pelo seu cenário, a estrutura ideal para escalar em paz é o plano <strong class="text-cyan-400">${userAnswers.recommendedPlan.toUpperCase()}</strong>. Dá uma olhada nas opções aqui ao lado.<br><br>Faz sentido te conectar com um especialista da equipe?</div></div>`;
                     
-                    options.innerHTML = `<a href="https://wa.me/${vitorPhone}?text=${wa}" target="_blank" class="w-full block text-center p-4 md:p-5 bg-champagne text-black font-extrabold uppercase text-[10px] tracking-[0.3em] rounded-xl shadow-2xl transition btn-apex-gold hover:scale-105">Falar com Especialista</a>`;
+                    options.innerHTML = `<a href="https://wa.me/${vitorPhone}?text=${wa}" target="_blank" class="w-full block text-center p-4 md:p-5 bg-cyan-400 text-black font-extrabold uppercase text-[10px] tracking-[0.3em] rounded-xl shadow-[0_0_20px_rgba(0,229,255,0.3)] transition hover:bg-white hover:scale-105">Falar com Especialista</a>`;
                 }
                 messages.scrollTop = messages.scrollHeight;
             }, 1000);
         }
         window.dispatchEvent(new Event('scroll'));
+
+        // --- LÓGICA DO VÍDEO INTERATIVO HELENA ---
+        (function(){
+        const stage=document.getElementById('stage');
+        const canvas=document.getElementById('c');
+        const ctx=canvas.getContext('2d');
+        const caption=document.getElementById('caption');
+        const sceneLabel=document.getElementById('scene-label');
+        const bar=document.getElementById('bar');
+        const replayBtn=document.getElementById('replay');
+        const hint=document.getElementById('hint');
+
+        let W,H,cx,cy,t=0,sceneIdx=0,sceneT=0,raf,startTS,paused=false;
+
+        function resize(){
+          const r=stage.getBoundingClientRect();
+          W=canvas.width=r.width;
+          H=canvas.height=r.height;
+          cx=W/2;cy=H/2;
+        }
+        resize();
+        window.addEventListener('resize',resize);
+
+        const CYAN='#00e5ff'; // Ajustado para o nosso Ciano Neon
+
+        function easeInOut(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
+        function lerp(a,b,t){return a+(b-a)*t}
+        function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+
+        const SCENES=[
+          {dur:10000,label:'',text:'Vender para empresas não é sorte.\nÉ um jogo de precisão.'},
+          {dur:15000,label:'OS PILARES',text:'Na VILUAR, nós construímos o caminho.\nDo ICP ao fechamento do contrato.'},
+          {dur:15000,label:'INTELIGÊNCIA COMERCIAL',text:'Scripts que convertem.\nFunis que não vazam.\nProspecção para quem decide.'},
+          {dur:10000,label:'',text:'Não entregamos dados.\nEntregamos reuniões qualificadas\ne contratos assinados.'},
+          {dur:10000,label:'',text:'Eu sou a Helena.\nSua nova vantagem competitiva.\nFoque no que você faz de melhor: crescer.'},
+        ];
+        const TOTAL=SCENES.reduce((a,s)=>a+s.dur,0);
+
+        let sceneStart=0;
+
+        function setCaption(txt,delay=0){
+          setTimeout(()=>{
+            caption.style.opacity='0';
+            setTimeout(()=>{
+              caption.innerHTML=txt.replace(/\n/g,'<br>');
+              caption.style.opacity='1';
+            },400);
+          },delay);
+        }
+        function setLabel(txt){
+          sceneLabel.style.opacity='0';
+          setTimeout(()=>{
+            sceneLabel.textContent=txt;
+            sceneLabel.style.opacity=txt?'1':'0';
+          },300);
+        }
+
+        function enterScene(i){
+          sceneIdx=i;
+          sceneStart=performance.now();
+          setLabel(SCENES[i].label||'');
+          setCaption(SCENES[i].text,300);
+          if(i===4){
+            setTimeout(()=>{replayBtn.style.display='block';hint.style.display='none';},8000);
+          }
+        }
+
+        function drawScene0(p){
+          const pulse=0.92+0.08*Math.sin(t*0.003);
+          const r=Math.min(W,H)*0.13*pulse;
+          for(let i=3;i>=0;i--){
+            const alpha=0.04-i*0.008;
+            ctx.beginPath();
+            ctx.arc(cx,cy,r*(1.4+i*0.35),0,Math.PI*2);
+            ctx.strokeStyle=`rgba(0,229,255,${alpha})`;
+            ctx.lineWidth=1.5;
+            ctx.stroke();
+          }
+          const g=ctx.createRadialGradient(cx,cy,0,cx,cy,r);
+          g.addColorStop(0,'rgba(0,255,255,0.9)');
+          g.addColorStop(0.4,'rgba(0,229,255,0.55)');
+          g.addColorStop(1,'rgba(0,100,120,0)');
+          ctx.beginPath();
+          ctx.arc(cx,cy,r,0,Math.PI*2);
+          ctx.fillStyle=g;
+          ctx.fill();
+          const beat=0.5+0.5*Math.sin(t*0.004);
+          ctx.globalAlpha=beat*0.15;
+          ctx.fillStyle=CYAN;
+          ctx.fillRect(cx-r,cy-0.5,r*2,1);
+          ctx.globalAlpha=1;
+        }
+
+        let orbitAngle=0;
+        function drawScene1(p){
+          orbitAngle+=0.008;
+          const baseR=Math.min(W,H)*0.13;
+          const spread=lerp(0,Math.min(W,H)*0.18,easeInOut(clamp(p*2.5,0,1)));
+          const pts=[0,1,2].map(i=>{
+            const a=orbitAngle+i*(Math.PI*2/3);
+            return{x:cx+Math.cos(a)*spread,y:cy+Math.sin(a)*spread*0.6};
+          });
+          const lineAlpha=easeInOut(clamp(p*3,0,1))*0.25;
+          pts.forEach((a,i)=>{
+            const b=pts[(i+1)%3];
+            ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
+            ctx.strokeStyle=`rgba(0,229,255,${lineAlpha})`;ctx.lineWidth=0.8;ctx.stroke();
+          });
+          pts.forEach((pt,i)=>{
+            for(let j=8;j>=0;j--){
+              const a=orbitAngle-j*0.05+i*(Math.PI*2/3);
+              const tx=cx+Math.cos(a)*spread;
+              const ty=cy+Math.sin(a)*spread*0.6;
+              ctx.beginPath();ctx.arc(tx,ty,2.5,0,Math.PI*2);
+              ctx.fillStyle=`rgba(0,229,255,${0.03*(8-j)})`;ctx.fill();
+            }
+          });
+          pts.forEach((pt,i)=>{
+            const r=baseR*(0.45+0.12*Math.sin(t*0.003+i*2));
+            const g=ctx.createRadialGradient(pt.x,pt.y,0,pt.x,pt.y,r);
+            g.addColorStop(0,'rgba(0,255,255,0.85)');
+            g.addColorStop(0.5,'rgba(0,229,255,0.4)');
+            g.addColorStop(1,'rgba(0,100,120,0)');
+            ctx.beginPath();ctx.arc(pt.x,pt.y,r,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();
+          });
+          const labels=['ICP','FUNIL','CONTRATO'];
+          const labelA=easeInOut(clamp((p-0.3)*2,0,1));
+          ctx.globalAlpha=labelA;
+          ctx.fillStyle=CYAN;
+          ctx.font=`${clamp(W*0.018,9,14)}px Inter,sans-serif`;
+          ctx.textAlign='center';
+          pts.forEach((pt,i)=>{
+            ctx.fillText(labels[i],pt.x,pt.y+clamp(W*0.04,18,36));
+          });
+          ctx.globalAlpha=1;
+        }
+
+        function drawScene2(p){
+          orbitAngle+=0.005;
+          const fTop=cy-H*0.22;
+          const fBot=cy+H*0.22;
+          const fTopW=W*0.28;
+          const fBotW=W*0.06;
+          const funnelP=easeInOut(clamp(p*1.8,0,1));
+          ctx.beginPath();
+          ctx.moveTo(cx-fTopW*funnelP,fTop);
+          ctx.lineTo(cx+fTopW*funnelP,fTop);
+          ctx.lineTo(cx+fBotW*funnelP,fBot);
+          ctx.lineTo(cx-fBotW*funnelP,fBot);
+          ctx.closePath();
+          ctx.strokeStyle='rgba(0,229,255,0.18)';ctx.lineWidth=1;ctx.stroke();
+          const numP=18;
+          for(let i=0;i<numP;i++){
+            const phase=((t*0.0008+i/numP)%1);
+            const py=fTop+(fBot-fTop)*phase;
+            const ratio=phase;
+            const maxX=fTopW+(fBotW-fTopW)*ratio;
+            const px=cx+(Math.sin(i*2.3+t*0.001)*maxX*0.7);
+            const isConverted=phase>0.75;
+            const size=isConverted?4:2;
+            ctx.beginPath();ctx.arc(px,py,size*funnelP,0,Math.PI*2);
+            ctx.fillStyle=isConverted?'rgba(0,255,255,0.9)':'rgba(255,255,255,0.25)';
+            ctx.fill();
+            if(isConverted){
+              const brightness=(phase-0.75)/0.25;
+              ctx.beginPath();
+              ctx.moveTo(px,py-6*brightness);ctx.lineTo(px+4*brightness,py);
+              ctx.lineTo(px,py+6*brightness);ctx.lineTo(px-4*brightness,py);
+              ctx.closePath();
+              ctx.strokeStyle=`rgba(0,255,255,${brightness*0.7})`;ctx.lineWidth=0.8;ctx.stroke();
+            }
+          }
+          const ls=['SCRIPTS','FUNIS','PROSPECÇÃO'];
+          const lys=[fTop+H*0.04,cy,fBot-H*0.04];
+          ctx.font=`${clamp(W*0.016,9,13)}px Inter,sans-serif`;
+          ctx.textAlign='right';
+          const la=easeInOut(clamp((p-0.2)*2,0,1));
+          ctx.globalAlpha=la*0.6;
+          ctx.fillStyle=CYAN;
+          ls.forEach((l,i)=>ctx.fillText(l,cx-fTopW*0.5,lys[i]));
+          ctx.globalAlpha=1;
+        }
+
+        function drawScene3(p){
+          const pulse=0.9+0.1*Math.sin(t*0.005);
+          const intense=easeInOut(p);
+          const r=Math.min(W,H)*(0.1+0.06*intense)*pulse;
+          for(let i=4;i>=0;i--){
+            ctx.beginPath();
+            ctx.arc(cx,cy,r*(1.5+i*0.4),0,Math.PI*2);
+            ctx.strokeStyle=`rgba(0,229,255,${(0.06+intense*0.04)/(i+1)})`;
+            ctx.lineWidth=1;ctx.stroke();
+          }
+          const g=ctx.createRadialGradient(cx,cy,0,cx,cy,r);
+          g.addColorStop(0,`rgba(${Math.round(lerp(0,0,intense))},255,255,1)`);
+          g.addColorStop(0.3,'rgba(0,229,255,0.7)');
+          g.addColorStop(1,'rgba(0,60,70,0)');
+          ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);
+          ctx.fillStyle=g;ctx.fill();
+          const scan=(t*0.002)%1;
+          ctx.globalAlpha=0.12*intense;
+          ctx.fillStyle=CYAN;
+          ctx.fillRect(cx-r,cy-r+r*2*scan-1,r*2,2);
+          ctx.globalAlpha=1;
+        }
+
+        function drawScene4(p){
+          const appear=easeInOut(clamp(p*1.5,0,1));
+          const lineW=lerp(0,W*0.3,easeInOut(clamp((p-0.2)*2,0,1)));
+          const gr=Math.min(W,H)*0.25*appear;
+          const gg=ctx.createRadialGradient(cx,cy,0,cx,cy,gr);
+          gg.addColorStop(0,'rgba(0,229,255,0.08)');
+          gg.addColorStop(1,'rgba(0,0,0,0)');
+          ctx.beginPath();ctx.arc(cx,cy,gr,0,Math.PI*2);
+          ctx.fillStyle=gg;ctx.fill();
+          ctx.globalAlpha=appear;
+          const fs=clamp(W*0.095,28,88);
+          ctx.font=`800 ${fs}px Syne,sans-serif`;
+          ctx.textAlign='center';
+          ctx.fillStyle='#ffffff';
+          ctx.fillText('VILUAR',cx,cy-fs*0.1);
+          ctx.strokeStyle=CYAN;ctx.lineWidth=1.5;
+          ctx.beginPath();ctx.moveTo(cx-lineW/2,cy+fs*0.25);ctx.lineTo(cx+lineW/2,cy+fs*0.25);ctx.stroke();
+          const ta=easeInOut(clamp((p-0.35)*2.5,0,1));
+          ctx.globalAlpha=ta;
+          const ts=clamp(W*0.022,9,18);
+          ctx.font=`400 ${ts}px Inter,sans-serif`;
+          ctx.fillStyle=CYAN;
+          ctx.fillText('SUA MÁQUINA DE VENDAS COMEÇA AQUI',cx,cy+fs*0.72);
+          ctx.globalAlpha=1;
+        }
+
+        function draw(ts){
+          if(!startTS) startTS=ts;
+          const elapsed=ts-startTS;
+          t=elapsed;
+          let acc=0;
+          for(let i=0;i<SCENES.length;i++){
+            if(elapsed<acc+SCENES[i].dur){
+              if(i!==sceneIdx) enterScene(i);
+              sceneT=elapsed-acc;
+              break;
+            }
+            acc+=SCENES[i].dur;
+          }
+          const p=clamp(sceneT/SCENES[sceneIdx].dur,0,1);
+          const pct=clamp(elapsed/TOTAL*100,0,100);
+          bar.style.width=pct+'%';
+          ctx.clearRect(0,0,W,H);
+          ctx.fillStyle='rgba(5,8,10,0.92)';
+          ctx.fillRect(0,0,W,H);
+          ctx.fillStyle='rgba(0,229,255,0.025)';
+          const gs=Math.round(W/20);
+          for(let x=gs;x<W;x+=gs)for(let y=gs;y<H;y+=gs){
+            ctx.beginPath();ctx.arc(x,y,0.8,0,Math.PI*2);ctx.fill();
+          }
+          switch(sceneIdx){
+            case 0:drawScene0(p);break;
+            case 1:drawScene1(p);break;
+            case 2:drawScene2(p);break;
+            case 3:drawScene3(p);break;
+            case 4:drawScene4(p);break;
+          }
+          if(elapsed<TOTAL) raf=requestAnimationFrame(draw);
+        }
+
+        function start(){
+          cancelAnimationFrame(raf);
+          startTS=null;t=0;sceneIdx=0;sceneT=0;sceneStart=0;orbitAngle=0;
+          replayBtn.style.display='none';hint.style.display='block';
+          bar.style.width='0%';
+          setLabel('');
+          caption.style.opacity='0';
+          enterScene(0);
+          raf=requestAnimationFrame(draw);
+        }
+
+        stage.addEventListener('click',e=>{
+          if(e.target===replayBtn)return;
+          const nextIdx=sceneIdx+1;
+          if(nextIdx<SCENES.length){
+            const newAcc=SCENES.slice(0,nextIdx).reduce((a,s)=>a+s.dur,0);
+            const now=performance.now();
+            startTS=now-newAcc;
+          }
+        });
+
+        replayBtn.addEventListener('click',e=>{e.stopPropagation();start();});
+
+        start();
+        })();
     </script>
 </body>
 </html>
