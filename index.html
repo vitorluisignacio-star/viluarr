@@ -4,29 +4,33 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>VILUAR | Conexão que gera valor</title>
+    
+    <!-- FRAMEWORKS E FONTES -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
+
     <style>
         :root {
             --neon-purple: #7b2ff7;
             --neon-blue: #2f4df7;
             --deep-space: #0a0026; 
             --champagne: #f7e7ce;
-            --champagne-dark: #e3d3b6;
             --carbon: #050012;
             --platinum: #ffffff;
-            --glow: 0 0 25px rgba(123, 47, 247, 0.5);
         }
+
         body { 
             font-family: 'Inter', sans-serif; 
             background: radial-gradient(circle at 50% 50%, #0d0033 0%, #050012 100%);
             color: white; 
             scroll-behavior: smooth; 
+            overflow-x: hidden;
         }
+
         .serif { font-family: 'Playfair Display', serif; }
         
-        /* LOGO VILUAR COM BRILHO NEON REATIVO */
+        /* LOGO E IDENTIDADE */
         .brand-container { display: flex; flex-direction: column; align-items: flex-start; line-height: 1; }
         .logo-viluar {
             font-family: 'Syncopate', sans-serif;
@@ -34,12 +38,13 @@
             letter-spacing: 0.5em;
             text-transform: uppercase;
             color: var(--champagne);
-            text-shadow: 0 0 10px rgba(123, 47, 247, 0.3);
             transition: all 0.4s ease;
+            cursor: default;
         }
         .logo-viluar:hover {
-            text-shadow: 0 0 20px var(--neon-purple), 0 0 40px var(--neon-purple);
+            text-shadow: 0 0 20px var(--neon-purple);
             transform: scale(1.02);
+            color: white;
         }
         .tagline-viluar {
             font-family: 'Syncopate', sans-serif;
@@ -49,7 +54,6 @@
             opacity: 0.8;
             margin-top: 6px;
             letter-spacing: 0.35em;
-            text-shadow: 0 0 8px rgba(123, 47, 247, 0.5);
         }
 
         body::before {
@@ -62,285 +66,313 @@
 
         /* HELENA CONTAINER */
         .helena-container {
-            box-shadow: 0 0 80px rgba(123, 47, 247, 0.2);
-            border: 1px solid rgba(123, 47, 247, 0.25);
-            background: rgba(10, 0, 30, 0.6);
+            box-shadow: 0 0 60px rgba(123, 47, 247, 0.15);
+            border: 1px solid rgba(123, 47, 247, 0.2);
+            background: rgba(10, 0, 30, 0.7);
             backdrop-filter: blur(20px);
         }
         .typing-dot { width: 4px; height: 4px; background: var(--neon-purple); border-radius: 50%; animation: blink 1.4s infinite both; }
         @keyframes blink { 0%, 80%, 100% { opacity: 0; } 40% { opacity: 1; } }
 
-        /* PLAN CARDS PLATINADOS */
+        /* CARTÕES - DESIGN PREMIUM */
         .plan-card {
             background: rgba(10, 0, 30, 0.6);
             backdrop-filter: blur(15px);
-            border: 1px solid rgba(229, 231, 235, 0.15);
-            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(229, 231, 235, 0.1);
+            transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
             display: flex; flex-direction: column; justify-content: space-between;
+            height: 100%;
         }
-        .plan-card:hover { transform: translateY(-15px); border-color: var(--champagne); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6); }
-        .plan-card-hover-info { max-height: 0; opacity: 0; transition: 0.5s ease; overflow: hidden; }
-        .plan-card:hover .plan-card-hover-info { max-height: 300px; opacity: 1; margin-top: 1.5rem; }
-
-        /* BOTÕES PADRÃO DE ELITE */
+        .plan-card:hover { transform: translateY(-10px); border-color: var(--champagne); box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5); z-index: 10; position: relative; }
+        
+        /* BOTÕES CALIBRADOS */
         .btn-platinum {
-            border: 2px solid #ffffff; 
-            background: rgba(255, 255, 255, 0.1);
-            color: #ffffff !important;
-            font-weight: 800;
-            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
-            box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+            border: 1.5px solid rgba(255, 255, 255, 0.4); 
+            background: rgba(255, 255, 255, 0.05);
+            color: white !important;
+            font-weight: 700;
             transition: all 0.3s ease;
         }
-        .btn-platinum:hover { 
-            background: #ffffff; 
-            color: #000000 !important; 
-            box-shadow: 0 0 30px #ffffff; 
-        }
+        .btn-platinum:hover { background: white; color: black !important; box-shadow: 0 0 20px rgba(255, 255, 255, 0.3); }
 
         .btn-hunter {
             background: var(--neon-purple);
             color: white !important;
             font-weight: 800;
-            box-shadow: 0 0 20px var(--neon-purple);
+            box-shadow: 0 0 15px rgba(123, 47, 247, 0.3);
             transition: all 0.3s ease;
         }
-        .btn-hunter:hover { box-shadow: 0 0 40px var(--neon-purple); transform: scale(1.03); background: #ffffff; color: var(--neon-purple) !important; }
+        .btn-hunter:hover { filter: brightness(1.2); transform: scale(1.02); }
 
-        /* BOTÃO APEX: CONTRASTE MÁXIMO (PRETO NO CHAMPAGNE) */
         .btn-apex-gold {
             background-color: var(--champagne) !important;
             color: #000000 !important; 
             font-weight: 900 !important;
-            letter-spacing: 0.15em;
-            box-shadow: 0 0 30px rgba(247, 231, 206, 0.5);
+            letter-spacing: 0.1em;
             transition: all 0.3s ease;
-            text-align: center;
         }
-        .btn-apex-gold:hover { 
-            background-color: #ffffff !important; 
-            box-shadow: 0 0 50px rgba(255, 255, 255, 0.8); 
-            transform: scale(1.05); 
-        }
+        .btn-apex-gold:hover { background-color: #ffffff !important; box-shadow: 0 0 30px rgba(247, 231, 206, 0.4); }
 
-        .chat-input-wrapper { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(123, 47, 247, 0.2); border-radius: 20px; padding: 5px 15px; }
-        .chat-input { background: transparent; border: none; color: white; padding: 12px 5px; width: 100%; outline: none; font-size: 0.9rem; }
-        
+        .scroll-reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .scroll-reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* MAPA DA VITÓRIA - CORREÇÃO MOBILE */
         .victory-path { position: relative; padding: 40px 0; }
-        .victory-path::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, transparent, var(--neon-purple), var(--neon-blue), transparent); box-shadow: 0 0 15px var(--neon-purple); transform: translateX(-50%); }
-        @media (max-width: 768px) { .victory-path::before { left: 20px; transform: none; } }
-        .victory-step { position: relative; z-index: 1; margin-bottom: 80px; }
-        .step-dot { width: 16px; height: 16px; background: var(--champagne); border-radius: 50%; box-shadow: 0 0 20px var(--neon-purple); position: absolute; left: 50%; top: 0; transform: translateX(-50%); }
+        .victory-path::before { 
+            content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; 
+            background: linear-gradient(to bottom, transparent, var(--neon-purple), var(--neon-blue), transparent); 
+            transform: translateX(-50%); 
+        }
+        .step-dot { 
+            width: 14px; height: 14px; background: var(--champagne); border-radius: 50%; 
+            box-shadow: 0 0 15px var(--neon-purple); position: absolute; left: 50%; top: 0; transform: translateX(-50%); 
+        }
 
-        .faq-item { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 15px; margin-bottom: 10px; overflow: hidden; transition: 0.3s ease; }
-        .faq-question { padding: 20px; cursor: pointer; display: flex; justify-content: space-between; color: var(--champagne); font-weight: 600; }
-        .faq-answer { max-height: 0; padding: 0 20px; color: rgba(255, 255, 255, 0.6); font-size: 0.9rem; transition: 0.4s; opacity: 0; }
+        /* AJUSTES RESPONSIVOS (MOBILE) */
+        @media (max-width: 768px) { 
+            .victory-path::before { left: 24px; transform: translateX(-50%); } 
+            .step-dot { left: 24px; transform: translateX(-50%); }
+            .mobile-step-content { padding-left: 56px !important; padding-right: 0 !important; text-align: left !important; }
+        }
+
+        .faq-item { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 15px; margin-bottom: 10px; overflow: hidden; transition: 0.3s; }
+        .faq-question { padding: 16px 20px; cursor: pointer; display: flex; justify-content: space-between; color: var(--champagne); font-weight: 600; }
+        .faq-answer { max-height: 0; padding: 0 20px; color: rgba(255, 255, 255, 0.6); font-size: 0.9rem; transition: 0.3s; opacity: 0; }
         .faq-item.active { border-color: var(--neon-purple); background: rgba(123, 47, 247, 0.05); }
-        .faq-item.active .faq-answer { max-height: 300px; padding-bottom: 20px; opacity: 1; }
+        .faq-item.active .faq-answer { max-height: 250px; padding-bottom: 20px; opacity: 1; }
+
+        .chat-input-wrapper { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(123, 47, 247, 0.3); border-radius: 20px; padding: 5px 15px; transition: all 0.3s; }
+        .chat-input-wrapper:focus-within { border-color: var(--champagne); }
+        .chat-input { background: transparent; border: none; color: white; padding: 12px; width: 100%; outline: none; font-size: 0.9rem; }
     </style>
 </head>
 <body class="selection:bg-purple-900 selection:text-white">
 
-    <nav class="fixed w-full z-50 bg-black/40 backdrop-blur-xl border-b border-white/5">
+    <!-- NAV -->
+    <nav class="fixed w-full z-50 bg-black/60 backdrop-blur-xl border-b border-white/5">
         <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
             <div class="brand-container">
-                <div class="logo-viluar text-lg md:text-xl cursor-default">VILUAR</div>
+                <div class="logo-viluar text-lg md:text-xl">VILUAR</div>
                 <div class="tagline-viluar">Conexão que gera valor</div>
             </div>
-            <div class="hidden md:flex space-x-10 text-[10px] uppercase tracking-[0.3em] font-semibold text-white/70">
-                <a href="#manifesto" class="hover:text-purple-400 transition">Manifesto</a>
-                <a href="#planos" class="hover:text-purple-400 transition">Planos</a>
-                <a href="#diagnostico" class="hover:text-purple-400 transition">Diagnóstico</a>
+            <div class="hidden md:flex space-x-10 text-[10px] uppercase tracking-[0.3em] font-semibold text-white/50">
+                <a href="#manifesto" class="hover:text-white transition">Manifesto</a>
+                <a href="#estrategia" class="hover:text-white transition">Planos & Helena</a>
             </div>
-            <a href="https://wa.me/5511993606619?text=Olá%20Vitor!%20Desejo%20solicitar%20acesso%20à%20VILUAR." target="_blank" class="bg-purple-900/40 border border-purple-500/40 px-6 py-2 text-[10px] uppercase tracking-widest text-champagne hover:bg-purple-700/60 transition rounded-full">
+            <a href="https://wa.me/5511993606619?text=Olá!%20Gostaria%20de%20solicitar%20acesso%20comercial." target="_blank" class="bg-white/5 border border-white/10 px-6 py-2 text-[10px] uppercase tracking-widest text-champagne hover:bg-white hover:text-black transition rounded-full font-bold">
                 Solicitar Acesso
             </a>
         </div>
     </nav>
 
-    <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden text-center px-6">
-        <div class="absolute inset-0 z-0 opacity-60">
-            <div class="absolute top-[-10%] left-[-10%] w-[70%] h-[70%] bg-purple-900/20 rounded-full blur-[160px]"></div>
-            <div class="absolute bottom-[-10%] right-[-10%] w-[60%] h-[60%] bg-indigo-800/20 rounded-full blur-[160px]"></div>
+    <!-- HERO -->
+    <section class="relative min-h-[100svh] flex items-center justify-center pt-20 overflow-hidden text-center px-6">
+        <div class="absolute inset-0 z-0 opacity-50">
+            <div class="absolute top-[-10%] left-[-10%] w-[70%] h-[70%] bg-purple-900/10 rounded-full blur-[160px]"></div>
+            <div class="absolute bottom-[-10%] right-[-10%] w-[60%] h-[60%] bg-indigo-800/10 rounded-full blur-[160px]"></div>
         </div>
         <div class="relative z-10 max-w-5xl mx-auto">
-            <h1 class="text-4xl md:text-7xl serif mb-8 leading-tight">Vendas não podem ser um <span class="italic text-champagne">jogo de sorte.</span></h1>
-            <p class="text-lg md:text-xl text-white/70 mb-12 max-w-3xl mx-auto">Instalamos um motor de elite no seu comercial para você ditar as regras do jogo.</p>
-            <button onclick="document.querySelector('#diagnostico').scrollIntoView({behavior: 'smooth'})" class="group relative bg-carbon border border-purple-500/50 text-champagne px-12 py-5 font-bold uppercase text-[11px] tracking-[0.3em] hover:bg-purple-950 transition-all transform hover:scale-105 shadow-xl rounded-full">
-                <span class="relative z-10 flex items-center justify-center gap-3"><i data-lucide="sparkle" class="w-4 h-4 text-purple-400"></i> Ativar Consultoria Helena</span>
+            <h1 class="text-4xl md:text-6xl lg:text-7xl serif mb-6 md:mb-8 leading-tight">Vendas não podem ser um <span class="italic text-champagne">jogo de sorte.</span></h1>
+            <p class="text-base md:text-lg lg:text-xl text-white/70 mb-10 md:mb-12 max-w-3xl mx-auto font-light">Instalamos um motor de vendas de elite na sua operação, libertando você de apagar incêndios diários para finalmente assumir o controle e ditar as regras do mercado.</p>
+            <button onclick="document.querySelector('#estrategia').scrollIntoView({behavior: 'smooth'})" class="group relative bg-carbon border border-purple-500/50 text-champagne px-8 md:px-12 py-4 md:py-5 font-bold uppercase text-[10px] md:text-[11px] tracking-[0.3em] hover:bg-purple-950 transition-all transform hover:scale-105 rounded-full">
+                Ativar Consultoria Helena
             </button>
         </div>
     </section>
 
-    <section id="manifesto" class="py-32 bg-neon-gradient relative overflow-hidden scroll-reveal">
-        <div class="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/dark-matter.png')]"></div>
-        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-20 items-center relative z-10">
-            <div class="space-y-8">
-                <h2 class="text-3xl md:text-5xl serif text-champagne leading-snug italic">Você não nasceu para carregar esse piano sozinho, CEO.</h2>
-                <div class="text-[10px] uppercase tracking-[0.5em] text-purple-400 font-bold">Esta é a nossa conversa de estrategista para dono.</div>
-                <div class="h-1 w-24 bg-gradient-to-r from-purple-500 to-transparent shadow-[0_0_15px_#7b2ff7]"></div>
-                <p class="text-white/90 text-lg leading-relaxed font-light italic">"A verdade é dura: se você não estiver na reunião, o contrato não sai. Sua empresa não escala porque hoje o único motor real é a sua energia 24/7."</p>
-                <p class="text-white/70 leading-relaxed">A <span class="logo-viluar text-sm">VILUAR</span> instala processos que transformam o seu talento individual em <strong>performance sistêmica</strong>.</p>
+    <!-- MANIFESTO CEO BOMBEIRO -->
+    <section id="manifesto" class="py-24 lg:py-32 bg-neon-gradient relative overflow-hidden scroll-reveal">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 lg:gap-20 items-center relative z-10">
+            <div class="space-y-6 md:space-y-8">
+                <h2 class="text-3xl md:text-4xl lg:text-5xl serif text-champagne leading-snug italic">Você não nasceu para carregar esse piano sozinho, CEO.</h2>
+                <div class="h-1 w-16 md:w-24 bg-gradient-to-r from-purple-500 to-transparent"></div>
+                <p class="text-white/90 text-base md:text-lg leading-relaxed font-light italic">"A verdade é dura: se você não estiver na reunião, o contrato não sai. Sua empresa não escala porque hoje o único motor real é a sua energia 24/7."</p>
+                <p class="text-white/70 text-sm md:text-base leading-relaxed">A <span class="logo-viluar text-xs">VILUAR</span> instala processos que transformam o seu talento individual em <strong>performance sistêmica</strong>.</p>
             </div>
-            <div class="relative bg-zinc-900/80 backdrop-blur-md p-12 rounded-3xl border border-purple-500/30 shadow-2xl">
-                <h3 class="text-xl serif text-champagne mb-8 italic">Fim da Era dos Reféns</h3>
-                <ul class="space-y-6 text-sm text-white/80">
-                    <li class="flex gap-4"><i data-lucide="shield-check" class="w-6 h-6 text-purple-400"></i> Pare de depender de um único vendedor estrela.</li>
-                    <li class="flex gap-4"><i data-lucide="trending-up" class="w-6 h-6 text-purple-400"></i> Transforme picos de venda em faturamento constante.</li>
-                    <li class="flex gap-4"><i data-lucide="navigation" class="w-6 h-6 text-purple-400"></i> Saia da operação e retome o seu lugar no cockpit estratégico.</li>
+            <div class="relative bg-zinc-900/80 backdrop-blur-md p-8 md:p-12 rounded-3xl border border-purple-500/30 shadow-2xl">
+                <h3 class="text-lg md:text-xl serif text-champagne mb-6 md:mb-8 italic">Fim da Era dos Reféns</h3>
+                <ul class="space-y-5 md:space-y-6 text-sm text-white/80">
+                    <li class="flex gap-4"><i data-lucide="shield-check" class="w-6 h-6 text-purple-400 shrink-0"></i> Pare de depender de um único vendedor estrela.</li>
+                    <li class="flex gap-4"><i data-lucide="trending-up" class="w-6 h-6 text-purple-400 shrink-0"></i> Transforme picos de venda em faturamento constante.</li>
+                    <li class="flex gap-4"><i data-lucide="navigation" class="w-6 h-6 text-purple-400 shrink-0"></i> Saia da operação e retome o seu lugar no cockpit estratégico.</li>
                 </ul>
             </div>
         </div>
     </section>
 
-    <section id="planos" class="py-32 bg-black/40 backdrop-blur-xl scroll-reveal">
-        <div class="max-w-7xl mx-auto px-6 text-center mb-20">
-            <h2 class="text-4xl serif mb-4">O Seu Arsenal de Estratégias</h2>
-            <p class="text-white/40 font-light italic">Modelos desenhados para o seu próximo nível.</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 px-6 items-stretch">
-            <div class="plan-card p-8 rounded-3xl border-white/5">
-                <div>
-                    <div class="text-purple-400 mb-6"><i data-lucide="network" class="w-10 h-10"></i></div>
-                    <h3 class="text-xl serif mb-1">Matilha – Motor de Prospecção</h3>
-                    <p class="text-[9px] uppercase tracking-widest text-purple-400/70 mb-6 font-bold italic">Nós abrimos as portas. Você entra para fechar.</p>
-                    <ul class="space-y-3 text-[10px] text-white/60 mb-6">
-                        <li class="flex gap-2"><i data-lucide="check" class="w-3 h-3 text-purple-500"></i> Time de Prospecção Especializado</li>
-                        <li class="flex gap-2"><i data-lucide="check" class="w-3 h-3 text-purple-500"></i> Mapeamento de Território (ICP)</li>
-                    </ul>
-                    <div class="plan-card-hover-info text-[10px] text-white/50 space-y-3 border-t border-white/10 pt-4">
-                        <p><strong>Engajamento de Valor:</strong> Criamos autoridade sem spam.</p>
-                        <p><strong>Oportunidades Prontas:</strong> Interesse real no funil.</p>
-                        <p class="text-champagne italic">Ideal para: Quem tem vendedores mas precisa de mais volume qualificado.</p>
-                    </div>
-                </div>
-                <div class="mt-8"><a href="https://wa.me/5511993606619?text=Quero%20conhecer%20o%20plano%20MATILHA." target="_blank" class="w-full block text-center py-4 text-[10px] uppercase font-bold rounded-2xl btn-platinum">Iniciar Prospecção</a></div>
+    <!-- CENTRAL DE COMANDO: PLANOS + HELENA -->
+    <section id="estrategia" class="py-24 lg:py-32 bg-black/40 backdrop-blur-xl scroll-reveal">
+        <div class="max-w-[90rem] mx-auto px-6">
+            <div class="text-center mb-12 md:mb-16">
+                <h2 class="text-3xl md:text-4xl lg:text-5xl serif mb-4">Central Estratégica</h2>
+                <p class="text-white/40 font-light italic text-sm md:text-lg">Deixe a Helena diagnosticar o seu cenário ou escolha direto o seu arsenal.</p>
             </div>
 
-            <div class="plan-card p-8 rounded-3xl border-purple-500/30 bg-purple-900/10 shadow-lg transform lg:scale-105 z-10">
-                <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-purple-600 px-6 py-2 text-[8px] uppercase font-extrabold rounded-full shadow-lg">Mais Solicitado</div>
-                <div>
-                    <div class="text-purple-300 mb-6"><i data-lucide="target" class="w-10 h-10"></i></div>
-                    <h3 class="text-xl serif mb-1">Hunter – Máquina de Fechamento</h3>
-                    <p class="text-[9px] uppercase tracking-widest text-purple-300 mb-6 font-bold italic">Nós assumimos a linha de frente. Você assina os contratos.</p>
-                    <ul class="space-y-3 text-[10px] text-white/80 mb-6">
-                        <li class="flex gap-2"><i data-lucide="check" class="w-3 h-3 text-purple-300"></i> Departamento Comercial Terceirizado</li>
-                        <li class="flex gap-2"><i data-lucide="check" class="w-3 h-3 text-purple-300"></i> Venda Consultiva (Trusted Advisor)</li>
-                    </ul>
-                    <div class="plan-card-hover-info text-[10px] text-white/70 space-y-3 border-t border-white/10 pt-4">
-                        <p><strong>Gestão Ativa de Pipeline:</strong> Sem leads frios.</p>
-                        <p><strong>Foco em ROI:</strong> Transparência total.</p>
-                        <p class="text-champagne italic">Ideal para: Quem quer focar no produto e deixar vendas com especialistas.</p>
+            <!-- GRID LADO A LADO -->
+            <div class="grid grid-cols-1 xl:grid-cols-12 gap-8 lg:gap-10 items-start">
+                
+                <!-- COLUNA ESQUERDA: PLANOS (7 colunas) -->
+                <div class="xl:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- MATILHA -->
+                    <div class="plan-card p-6 md:p-8 rounded-3xl border-white/5">
+                        <div>
+                            <div class="text-purple-400 mb-6"><i data-lucide="network" class="w-8 md:w-10 h-8 md:h-10"></i></div>
+                            <h3 class="text-lg md:text-xl serif mb-1">Matilha – Prospecção</h3>
+                            <p class="text-[9px] uppercase tracking-widest text-purple-400/70 mb-6 font-bold italic">Abrimos as portas para você.</p>
+                            <ul class="space-y-3 text-[10px] text-white/60 mb-6">
+                                <li class="flex gap-2"><i data-lucide="check" class="w-3 h-3 text-purple-500 shrink-0"></i> Time de Prospecção Especializado</li>
+                                <li class="flex gap-2"><i data-lucide="check" class="w-3 h-3 text-purple-500 shrink-0"></i> Mapeamento de Território (ICP)</li>
+                                <li class="flex gap-2"><i data-lucide="check" class="w-3 h-3 text-purple-500 shrink-0"></i> Oportunidades Prontas no Funil</li>
+                            </ul>
+                        </div>
+                        <div class="mt-6 md:mt-8"><a href="https://wa.me/5511993606619?text=Olá!%20Quero%20conhecer%20o%20plano%20MATILHA." target="_blank" class="w-full block text-center py-3 md:py-4 text-[10px] uppercase font-bold rounded-2xl btn-platinum">Iniciar Prospecção</a></div>
                     </div>
-                </div>
-                <div class="mt-8"><a href="https://wa.me/5511993606619?text=Quero%20ativar%20a%20máquina%20HUNTER." target="_blank" class="w-full block text-center py-4 text-[10px] uppercase font-bold rounded-2xl btn-hunter">Começar a Caça</a></div>
-            </div>
 
-            <div class="plan-card p-8 rounded-3xl border-white/5">
-                <div>
-                    <div class="text-purple-400 mb-6"><i data-lucide="shield-check" class="w-10 h-10"></i></div>
-                    <h3 class="text-xl serif mb-1">Alpha – Estratégia e Dominação</h3>
-                    <p class="text-[9px] uppercase tracking-widest text-purple-400/70 mb-6 font-bold italic">Suporte de alto nível.</p>
-                    <ul class="space-y-3 text-[10px] text-white/60 mb-6">
-                        <li class="flex gap-2"><i data-lucide="check" class="w-3 h-3 text-purple-500"></i> Consultoria Estratégica Enterprise</li>
-                        <li class="flex gap-2"><i data-lucide="check" class="w-3 h-3 text-purple-500"></i> Expansão de Mercado e Territórios</li>
-                    </ul>
-                    <div class="plan-card-hover-info text-[10px] text-white/50 space-y-3 border-t border-white/10 pt-4">
-                        <p><strong>Apoio da Helena:</strong> IA otimizando decisões.</p>
-                        <p><strong>Parceria de Elite:</strong> Sócios comerciais.</p>
-                        <p class="text-champagne italic">Ideal para: Empresas que buscam liderança absoluta e novos territórios.</p>
+                    <!-- HUNTER -->
+                    <div class="plan-card p-6 md:p-8 rounded-3xl border-purple-500/30 bg-purple-900/10 shadow-lg relative">
+                        <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-purple-600 px-4 py-1 text-[8px] uppercase font-extrabold rounded-full">Elite</div>
+                        <div>
+                            <div class="text-purple-300 mb-6"><i data-lucide="target" class="w-8 md:w-10 h-8 md:h-10"></i></div>
+                            <h3 class="text-lg md:text-xl serif mb-1">Hunter – Fechamento</h3>
+                            <p class="text-[9px] uppercase tracking-widest text-purple-300 mb-6 font-bold italic">Assumimos a linha de frente.</p>
+                            <ul class="space-y-3 text-[10px] text-white/80 mb-6">
+                                <li class="flex gap-2"><i data-lucide="check" class="w-3 h-3 text-purple-300 shrink-0"></i> Comercial Terceirizado Completo</li>
+                                <li class="flex gap-2"><i data-lucide="check" class="w-3 h-3 text-purple-300 shrink-0"></i> Venda Consultiva (Trusted Advisor)</li>
+                                <li class="flex gap-2"><i data-lucide="check" class="w-3 h-3 text-purple-300 shrink-0"></i> Gestão Ativa (Zero Leads Frios)</li>
+                            </ul>
+                        </div>
+                        <div class="mt-6 md:mt-8"><a href="https://wa.me/5511993606619?text=Olá!%20Quero%20ativar%20a%20máquina%20HUNTER." target="_blank" class="w-full block text-center py-3 md:py-4 text-[10px] uppercase font-bold rounded-2xl btn-hunter">Começar a Caça</a></div>
                     </div>
-                </div>
-                <div class="mt-8"><a href="https://wa.me/5511993606619?text=Interesse%20no%20plano%20ALPHA%20para%20dominação." target="_blank" class="w-full block text-center py-4 text-[10px] uppercase font-bold rounded-2xl btn-platinum">Dominar o Território</a></div>
-            </div>
 
-            <div class="plan-card p-8 rounded-3xl border-champagne/20">
-                <div>
-                    <div class="text-champagne mb-6"><i data-lucide="gem" class="w-10 h-10"></i></div>
-                    <h3 class="text-xl serif mb-1 text-champagne">Apex – O Topo da Estratégia</h3>
-                    <p class="text-[9px] uppercase tracking-widest text-champagne/60 mb-6 font-bold italic">Soluções sob medida para o domínio absoluto.</p>
-                    <ul class="space-y-3 text-[10px] text-white/60 mb-6">
-                        <li class="flex gap-2"><i data-lucide="check" class="w-3 h-3 text-champagne"></i> Arquitetura Comercial Exclusiva</li>
-                        <li class="flex gap-2"><i data-lucide="check" class="w-3 h-3 text-champagne"></i> Projetos de Alto Impacto</li>
-                    </ul>
-                    <div class="plan-card-hover-info text-[10px] text-white/50 space-y-3 border-t border-white/10 pt-4">
-                        <p><strong>Integração Custom:</strong> Moldada às suas ferramentas.</p>
-                        <p><strong>Apoio Lendário:</strong> Acesso direto ao Core Board.</p>
-                        <p class="text-white font-bold italic">Ideal para: Projetos únicos que exigem domínio absoluto.</p>
+                    <!-- ALPHA -->
+                    <div class="plan-card p-6 md:p-8 rounded-3xl border-white/5">
+                        <div>
+                            <div class="text-purple-400 mb-6"><i data-lucide="shield-check" class="w-8 md:w-10 h-8 md:h-10"></i></div>
+                            <h3 class="text-lg md:text-xl serif mb-1">Alpha – Dominação</h3>
+                            <p class="text-[9px] uppercase tracking-widest text-purple-400/70 mb-6 font-bold italic">Liderança absoluta do setor.</p>
+                            <ul class="space-y-3 text-[10px] text-white/60 mb-6">
+                                <li class="flex gap-2"><i data-lucide="check" class="w-3 h-3 text-purple-500 shrink-0"></i> Consultoria Estratégica Enterprise</li>
+                                <li class="flex gap-2"><i data-lucide="check" class="w-3 h-3 text-purple-500 shrink-0"></i> Expansão de Mercado e Territórios</li>
+                                <li class="flex gap-2"><i data-lucide="check" class="w-3 h-3 text-purple-500 shrink-0"></i> Inteligência de Dados e Expansão</li>
+                            </ul>
+                        </div>
+                        <div class="mt-6 md:mt-8"><a href="https://wa.me/5511993606619?text=Olá!%20Tenho%20interesse%20no%20plano%20ALPHA%20para%20dominação." target="_blank" class="w-full block text-center py-3 md:py-4 text-[10px] uppercase font-bold rounded-2xl btn-platinum">Dominar Território</a></div>
                     </div>
-                </div>
-                <div class="mt-8"><a href="https://wa.me/5511993606619?text=Solicito%20um%20projeto%20APEX%20lendário." target="_blank" class="w-full block text-center py-4 text-[11px] uppercase font-black rounded-2xl btn-apex-gold transition-all transform hover:scale-[1.02]">Solicitar Projeto APEX</a></div>
-            </div>
-        </div>
-    </section>
 
-    <section id="diagnostico" class="py-32 scroll-reveal px-6">
-        <div class="max-w-4xl mx-auto text-center mb-16">
-            <h2 class="text-4xl md:text-5xl serif mb-6">Fale com a Helena</h2>
-            <p class="text-white/50 max-w-xl mx-auto font-light">Nossa especialista em escala está pronta para desenhar o seu próximo passo.</p>
-        </div>
-        <div class="max-w-3xl mx-auto">
-            <div id="chat-box" class="helena-container rounded-[40px] p-8 md:p-12 min-h-[550px] flex flex-col justify-between border relative">
-                <div class="absolute -top-10 left-1/2 -translate-x-1/2 w-24 h-24 rounded-full bg-purple-950 border border-purple-500/40 flex items-center justify-center shadow-[0_0_40px_rgba(123,47,247,0.6)] z-20">
-                    <div class="w-20 h-20 rounded-full bg-purple-800/30 animate-pulse flex items-center justify-center">
-                        <i data-lucide="sparkles" class="text-champagne w-10 h-10"></i>
+                    <!-- APEX -->
+                    <div class="plan-card p-6 md:p-8 rounded-3xl border-champagne/20">
+                        <div>
+                            <div class="text-champagne mb-6"><i data-lucide="gem" class="w-8 md:w-10 h-8 md:h-10"></i></div>
+                            <h3 class="text-lg md:text-xl serif mb-1 text-champagne">Apex – O Topo</h3>
+                            <p class="text-[9px] uppercase tracking-widest text-champagne/60 mb-6 font-bold italic">Soluções sob medida para o império.</p>
+                            <ul class="space-y-3 text-[10px] text-white/60 mb-6">
+                                <li class="flex gap-2"><i data-lucide="check" class="w-3 h-3 text-champagne shrink-0"></i> Arquitetura Comercial Exclusiva</li>
+                                <li class="flex gap-2"><i data-lucide="check" class="w-3 h-3 text-champagne shrink-0"></i> Projetos de Alto Impacto e M&A</li>
+                                <li class="flex gap-2"><i data-lucide="check" class="w-3 h-3 text-champagne shrink-0"></i> Acesso direto ao Core Board VILUAR</li>
+                            </ul>
+                        </div>
+                        <div class="mt-6 md:mt-8"><a href="https://wa.me/5511993606619?text=Olá!%20Solicito%20um%20projeto%20APEX%20lendário." target="_blank" class="w-full block text-center py-3 md:py-4 text-[10px] md:text-[11px] uppercase font-black rounded-2xl btn-apex-gold">Solicitar Projeto APEX</a></div>
                     </div>
                 </div>
-                <div id="messages" class="space-y-8 text-sm md:text-lg overflow-y-auto pb-10 custom-scrollbar max-h-[400px]">
-                    <div class="flex gap-6 animate-fade-in"><div class="flex-1"><div class="text-white/90 bg-white/10 border border-white/10 p-8 rounded-3xl rounded-tl-none backdrop-blur-md shadow-lg">
-                        <span class="text-purple-400 font-bold italic block mb-3 text-sm">Helena diz:</span>
-                        Olá. Eu sei que carregar uma operação comercial sozinho é exaustivo. Eu estou aqui para ser a inteligência que vai te devolver o tempo e o comando estratégico. <br><br>
-                        Para começarmos a desenhar sua estratégia de escala, me diga: <strong>qual o modelo da sua operação hoje?</strong>
-                    </div></div></div>
-                </div>
-                <div id="input-area" class="mt-6 space-y-4">
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3" id="options-container">
-                        <button onclick="nextStep('Mundo Digital', 'Digital', 'Excelente escolha. No digital, a escala é movida por dados.')" class="p-4 bg-purple-900/20 border border-purple-500/20 hover:border-champagne transition rounded-2xl text-xs text-left group backdrop-blur-md">Mundo Digital</button>
-                        <button onclick="nextStep('Serviços B2B', 'B2B', 'Vender valor exige autoridade e um funil de confiança.')" class="p-4 bg-purple-900/20 border border-purple-500/20 hover:border-champagne transition rounded-2xl text-xs text-left group backdrop-blur-md">Serviços B2B</button>
-                        <button onclick="nextStep('Mercado Físico', 'Fisico', 'Processos blindados para quem move a economia real.')" class="p-4 bg-purple-900/20 border border-purple-500/20 hover:border-champagne transition rounded-2xl text-xs text-left group backdrop-blur-md">Mercado Físico</button>
+
+                <!-- COLUNA DIREITA: HELENA (5 colunas, STICKY) -->
+                <div class="xl:col-span-5 sticky top-20 xl:top-28 mt-8 xl:mt-0 z-20">
+                    <div id="chat-box" class="helena-container rounded-[30px] md:rounded-[40px] p-6 md:p-8 min-h-[460px] md:min-h-[520px] flex flex-col justify-between border relative">
+                        <div class="absolute -top-8 left-1/2 -translate-x-1/2 w-14 md:w-16 h-14 md:h-16 rounded-full bg-purple-950 border border-purple-500/40 flex items-center justify-center z-20 shadow-lg">
+                            <i data-lucide="sparkles" class="text-champagne w-6 md:w-8 h-6 md:h-8"></i>
+                        </div>
+                        
+                        <div class="text-center mb-6 mt-4">
+                            <h3 class="text-lg md:text-xl serif text-champagne">Helena</h3>
+                            <p class="text-[9px] md:text-[10px] uppercase tracking-widest text-purple-400">Estrategista VILUAR</p>
+                        </div>
+
+                        <div id="messages" class="space-y-4 md:space-y-6 text-sm overflow-y-auto pb-6 max-h-[280px] md:max-h-[320px] custom-scrollbar flex-1">
+                            <div class="flex gap-4 animate-fade-in"><div class="flex-1"><div class="text-white/90 bg-white/10 border border-white/10 p-5 md:p-6 rounded-2xl md:rounded-3xl rounded-tl-none backdrop-blur-md shadow-lg">
+                                <span class="text-purple-400 font-bold italic block mb-2 text-[11px] md:text-xs">Helena diz:</span>
+                                Oi! Eu sou a Helena. <br><br>
+                                Se você está em dúvida sobre o plano, eu posso desenhar a sua estratégia. <strong>Qual é o seu nome?</strong>
+                            </div></div></div>
+                        </div>
+                        
+                        <div id="input-area" class="mt-4 space-y-4">
+                            <!-- BOTÕES (ESCONDIDOS INICIALMENTE) -->
+                            <div class="grid grid-cols-1 gap-2" id="options-container" style="display: none;">
+                                <!-- Injetados via JS -->
+                            </div>
+                            
+                            <!-- INPUT DE TEXTO -->
+                            <div id="text-input-container" class="chat-input-wrapper flex items-center bg-white/5 border border-white/10 rounded-2xl p-1">
+                                <input type="text" id="user-text-input" class="chat-input" placeholder="Digite seu nome..." onkeypress="if(event.key === 'Enter') sendCustomMessage()">
+                                <button onclick="sendCustomMessage()" class="p-2 text-purple-400 hover:text-white transition"><i data-lucide="send" class="w-5 h-5"></i></button>
+                            </div>
+                        </div>
                     </div>
-                    <div class="chat-input-wrapper flex items-center">
-                        <input type="text" id="user-text-input" class="chat-input" placeholder="Ou descreva aqui seu momento..." onkeypress="if(event.key === 'Enter') sendCustomMessage()">
-                        <button onclick="sendCustomMessage()" class="p-2 hover:text-champagne transition"><i data-lucide="send" class="w-5 h-5"></i></button>
-                    </div>
                 </div>
+
             </div>
         </div>
     </section>
 
-    <section class="py-32 scroll-reveal text-center px-6">
+    <!-- XEQUE-MATE MANIFESTO FINAL -->
+    <section class="py-24 lg:py-32 scroll-reveal text-center px-6">
         <div class="max-w-4xl mx-auto">
-            <div class="brand-container items-center mb-12">
-                <div class="logo-viluar text-3xl md:text-5xl mb-2">VILUAR</div>
-                <div class="tagline-viluar text-[8px] md:text-[10px]">Conexão que gera valor</div>
-            </div>
-            <h2 class="text-2xl md:text-4xl serif italic text-champagne mb-8 leading-snug">"Conexão sem valor não é negócio, é <span class="text-neon-purple">ruído.</span>"</h2>
-            <p class="text-lg text-white/70 mb-10 leading-relaxed font-light max-w-3xl mx-auto">
-                Na <span class="logo-viluar text-sm">VILUAR</span>, nós não estamos aqui para aumentar o barulho no seu ouvido ou encher o seu CRM com nomes vazios. Nós estamos aqui para construir pontes que geram lucro, escala e liberdade para você liderar.
+            <h2 class="text-2xl md:text-4xl lg:text-5xl serif italic text-champagne mb-8 md:mb-12 leading-snug">"Conexão sem valor não é negócio, é <span class="text-purple-500">ruído.</span>"</h2>
+            <p class="text-base md:text-lg text-white/70 mb-8 md:mb-10 leading-relaxed font-light max-w-3xl mx-auto">
+                Na <span class="logo-viluar text-sm">VILUAR</span>, nós não estamos aqui para aumentar o barulho ou encher o seu CRM com nomes vazios. Nós estamos aqui para construir pontes que geram lucro, escala e liberdade para você liderar.
             </p>
-            <p class="text-xl font-bold text-white mb-12 italic">Se você cansou do ruído e está pronto para o próximo nível, o seu lugar é na matilha.</p>
-            <a href="https://wa.me/5511993606619?text=Cansamos%20do%20ruído.%20Quero%20conexões%20de%20valor%20com%20a%20VILUAR!" target="_blank" class="inline-block bg-carbon border border-purple-500/50 text-champagne px-16 py-6 font-black uppercase text-[12px] tracking-[0.4em] rounded-full hover:bg-purple-950 transition-all shadow-2xl">
-                <span class="flex items-center gap-4"><i data-lucide="zap" class="w-5 h-5 text-purple-400"></i> Quero Conexões de Valor</span>
+            <p class="text-lg md:text-xl font-bold text-white mb-10 md:mb-12 italic">Se você cansou do ruído e está pronto para o próximo nível, o seu lugar é na matilha.</p>
+            <a href="https://wa.me/5511993606619?text=Olá!%20Gostaria%20de%20solicitar%20um%20contato%20com%20a%20VILUAR." target="_blank" class="inline-block bg-carbon border border-purple-500/50 text-champagne px-12 md:px-16 py-5 md:py-6 font-black uppercase text-[10px] md:text-[12px] tracking-[0.4em] rounded-full hover:bg-purple-950 transition-all shadow-2xl">
+                Solicitar Contato
             </a>
         </div>
     </section>
 
-    <section class="py-32 scroll-reveal px-6">
+    <!-- MAPA DA VITÓRIA -->
+    <section class="py-24 lg:py-32 scroll-reveal px-6">
         <div class="max-w-5xl mx-auto text-center">
-            <h2 class="text-3xl md:text-5xl serif mb-20">Mapa da Vitória: Sua Jornada</h2>
-            <div class="victory-path">
-                <div class="victory-step md:flex items-start gap-12 text-left md:text-right md:flex-row-reverse"><div class="step-dot"></div><div class="flex-1 md:pr-16 mb-4 md:mb-0"><h3 class="text-xl font-bold text-champagne mb-2">Reconhecimento de Terreno</h3><p class="text-sm text-white/50">Mapeamos seu ICP e onde ele se esconde. Sem tiro no escuro.</p></div><div class="flex-1 hidden md:block"></div></div>
-                <div class="victory-step md:flex items-start gap-12 text-left"><div class="step-dot"></div><div class="flex-1 md:pl-16 mb-4 md:mb-0"><h3 class="text-xl font-bold text-champagne mb-2">Setup da Máquina</h3><p class="text-sm text-white/50">Configuramos a Helena e o time estratégico.</p></div><div class="flex-1 hidden md:block"></div></div>
-                <div class="victory-step md:flex items-start gap-12 text-left md:text-right md:flex-row-reverse"><div class="step-dot"></div><div class="flex-1 md:pr-16 mb-4 md:mb-0"><h3 class="text-xl font-bold text-champagne mb-2">Invasão e Caça</h3><p class="text-sm text-white/50">Operação ativa e geração de valor cirúrgica.</p></div><div class="flex-1 hidden md:block"></div></div>
-                <div class="victory-step md:flex items-start gap-12 text-left"><div class="step-dot"></div><div class="flex-1 md:pl-16"><h3 class="text-xl font-bold text-champagne mb-2 text-neon-purple">Extração de Valor</h3><p class="text-sm text-white/50">Reuniões e ROI na mesa. Você volta a ser CEO.</p></div><div class="flex-1 hidden md:block"></div></div>
+            <h2 class="text-3xl md:text-4xl lg:text-5xl serif mb-16 md:mb-20">Mapa da Vitória: Sua Jornada</h2>
+            <div class="victory-path text-sm md:text-base">
+                <div class="victory-step md:flex items-start md:gap-12 text-left md:text-right md:flex-row-reverse relative">
+                    <div class="step-dot"></div>
+                    <div class="flex-1 mobile-step-content mb-8 md:mb-0 md:pr-16">
+                        <h3 class="text-lg md:text-xl font-bold text-champagne mb-2">Reconhecimento de Terreno</h3>
+                        <p class="text-white/50">Mapeamos seu ICP e onde ele se esconde dos amadores.</p>
+                    </div>
+                    <div class="flex-1 hidden md:block"></div>
+                </div>
+                <div class="victory-step md:flex items-start md:gap-12 text-left relative">
+                    <div class="step-dot"></div>
+                    <div class="flex-1 mobile-step-content mb-8 md:mb-0 md:pl-16">
+                        <h3 class="text-lg md:text-xl font-bold text-champagne mb-2">Setup da Máquina</h3>
+                        <p class="text-white/50">Configuramos a estrutura e o time para abrir portas impossíveis.</p>
+                    </div>
+                    <div class="flex-1 hidden md:block"></div>
+                </div>
+                <div class="victory-step md:flex items-start md:gap-12 text-left md:text-right md:flex-row-reverse relative">
+                    <div class="step-dot"></div>
+                    <div class="flex-1 mobile-step-content mb-8 md:mb-0 md:pr-16">
+                        <h3 class="text-lg md:text-xl font-bold text-champagne mb-2">Invasão e Caça</h3>
+                        <p class="text-white/50">Operação ativa e geração de valor cirúrgica em escala real.</p>
+                    </div>
+                    <div class="flex-1 hidden md:block"></div>
+                </div>
+                <div class="victory-step md:flex items-start md:gap-12 text-left relative">
+                    <div class="step-dot"></div>
+                    <div class="flex-1 mobile-step-content md:pl-16">
+                        <h3 class="text-lg md:text-xl font-bold text-champagne mb-2 text-purple-400">Extração de Valor</h3>
+                        <p class="text-white/50">Reuniões e ROI na mesa. Você volta a ser o estrategista.</p>
+                    </div>
+                    <div class="flex-1 hidden md:block"></div>
+                </div>
             </div>
         </div>
     </section>
 
-    <section class="py-32 bg-black/20 scroll-reveal px-6">
+    <!-- FAQ DE ELITE -->
+    <section class="py-24 lg:py-32 bg-black/20 scroll-reveal px-6">
         <div class="max-w-3xl mx-auto">
-            <div class="text-center mb-16"><h2 class="text-3xl md:text-4xl serif italic">O que os Estrategistas perguntam</h2></div>
+            <div class="text-center mb-12 md:mb-16"><h2 class="text-3xl md:text-4xl serif italic">O que os Estrategistas perguntam</h2></div>
             <div class="faq-container">
                 <div class="faq-item" onclick="this.classList.toggle('active')">
                     <div class="faq-question">1. A VILUAR serve para o meu nicho? <i data-lucide="chevron-down"></i></div>
@@ -348,7 +380,7 @@
                 </div>
                 <div class="faq-item" onclick="this.classList.toggle('active')">
                     <div class="faq-question">2. Qual a diferença de uma agência de marketing? <i data-lucide="chevron-down"></i></div>
-                    <div class="faq-answer">Agências entregam cliques. A VILUAR entrega oportunidades reais e conversas com quem decide. Somos seu braço comercial, não vitrine.</div>
+                    <div class="faq-answer">Agências trazem cliques. A VILUAR traz reuniões, contratos e gestão comercial ativa. Somos seu braço armado, não vitrine.</div>
                 </div>
                 <div class="faq-item" onclick="this.classList.toggle('active')">
                     <div class="faq-question">3. Em quanto tempo vejo resultados? <i data-lucide="chevron-down"></i></div>
@@ -356,20 +388,21 @@
                 </div>
                 <div class="faq-item" onclick="this.classList.toggle('active')">
                     <div class="faq-question">4. Vou ter que gerenciar o time da VILUAR? <i data-lucide="chevron-down"></i></div>
-                    <div class="faq-answer">Zero. A gestão de pessoas e tecnologia é nossa. Você gerencia o indicador de sucesso: o seu ROI.</div>
+                    <div class="faq-answer">Zero. A gestão de pessoas e tecnologia é nossa. Você gerencia o resultado final: o seu ROI.</div>
                 </div>
                 <div class="faq-item" onclick="this.classList.toggle('active')">
                     <div class="faq-question">5. Posso cancelar se não me adaptar? <i data-lucide="chevron-down"></i></div>
-                    <div class="faq-answer">Sim. Trabalhamos com parcerias transparentes, não com algemas. Se a máquina não fizer sentido, o caminho é livre.</div>
+                    <div class="faq-answer">Sim. Trabalhamos com parcerias transparentes. Se a máquina não fizer sentido, o caminho é livre para ambos.</div>
                 </div>
             </div>
         </div>
     </section>
 
-    <footer class="py-20 border-t border-white/10 bg-black/60 backdrop-blur-xl px-6">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-10">
-            <div class="brand-container"><div class="logo-viluar text-2xl italic">VILUAR</div><div class="tagline-viluar">Conexão que gera valor</div></div>
-            <p class="text-purple-400 text-[10px] uppercase tracking-[0.5em]">&copy; 2026 Viluar Group. 11 99360-6619</p>
+    <!-- FOOTER -->
+    <footer class="py-16 md:py-20 border-t border-white/10 bg-black/60 backdrop-blur-xl px-6">
+        <div class="max-w-[90rem] mx-auto flex flex-col md:flex-row justify-between items-center gap-6 md:gap-10">
+            <div class="brand-container items-center md:items-start"><div class="logo-viluar text-xl md:text-2xl italic">VILUAR</div><div class="tagline-viluar">Conexão que gera valor</div></div>
+            <p class="text-white/30 text-[9px] md:text-[10px] uppercase tracking-[0.5em] text-center">&copy; 2026 Viluar Group. 11 99360-6619</p>
         </div>
     </footer>
 
@@ -377,54 +410,104 @@
         lucide.createIcons();
         window.addEventListener('scroll', () => { document.querySelectorAll('.scroll-reveal').forEach(el => { if (el.getBoundingClientRect().top < window.innerHeight * 0.8) el.classList.add('active'); }); });
 
-        let step = 1;
+        // SISTEMA INTELIGENTE HELENA
+        let step = 0;
         const vitorPhone = "5511993606619";
-        let userAnswers = { model: "", pain: "", goal: "", custom: "" };
+        let userAnswers = { name: "", sector: "", pain: "", goal: "", recommendedPlan: "" };
 
         function sendCustomMessage() {
             const input = document.getElementById('user-text-input');
             const val = input.value.trim();
             if (val === "") return;
-            userAnswers.custom = val;
             input.value = "";
             
-            let reaction = "Entendi o seu contexto. É um gargalo comum que nosso motor resolve com precisão.";
-            if(val.toLowerCase().includes("vender") || val.toLowerCase().includes("lead")) {
-                reaction = "Focar na qualidade das conexões é o que separa amadores de líderes de mercado.";
+            if(step === 0) {
+                nextStep(val, 'name');
             }
-            nextStep(val, 'Personalizado', reaction);
         }
 
-        function nextStep(displayVal, type, reaction) {
+        function nextStep(displayVal, type) {
             const messages = document.getElementById('messages');
             const options = document.getElementById('options-container');
-            if (step === 1) userAnswers.model = type;
-            else if (step === 2) userAnswers.pain = type;
+            const inputContainer = document.getElementById('text-input-container');
+
+            if (step === 0) userAnswers.name = displayVal;
+            else if (step === 1) userAnswers.sector = type; 
+            else if (step === 2) userAnswers.pain = type; 
             else if (step === 3) userAnswers.goal = type;
 
-            messages.innerHTML += `<div class="flex justify-end animate-fade-in"><div class="bg-purple-900/40 p-5 rounded-3xl rounded-tr-none text-white/90 border border-purple-500/30 max-w-[80%] backdrop-blur-md">${displayVal}</div></div>`;
+            messages.innerHTML += `<div class="flex justify-end animate-fade-in"><div class="bg-purple-900/40 p-4 rounded-3xl rounded-tr-none text-white/90 border border-purple-500/30 max-w-[90%] backdrop-blur-md text-xs">${displayVal}</div></div>`;
             messages.scrollTop = messages.scrollHeight;
-            const typingId = 't-' + Date.now();
-            messages.innerHTML += `<div id="${typingId}" class="flex gap-1 py-4"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div>`;
+            
+            const tid = 't-' + Date.now();
+            messages.innerHTML += `<div id="${tid}" class="flex gap-1 py-3"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div>`;
+            messages.scrollTop = messages.scrollHeight;
             
             setTimeout(() => {
-                const typingElem = document.getElementById(typingId);
-                if (typingElem) typingElem.remove();
-                if(step === 1) {
-                    messages.innerHTML += `<div class="animate-fade-in"><div class="text-white/90 bg-white/10 border border-white/10 p-8 rounded-3xl rounded-tl-none backdrop-blur-md shadow-lg"><span class="text-purple-400 font-bold italic block mb-3 text-sm">Helena diz:</span>${reaction} <br><br>Qual o maior gargalo no seu comercial hoje?</div></div>`;
-                    options.innerHTML = `<button onclick="nextStep('Conversão Pífia', 'Baixa Conversão', 'Sem vedação comercial, o prejuízo é certo.')" class="p-4 bg-purple-900/20 border border-purple-500/20 hover:border-champagne transition rounded-2xl text-xs text-left group backdrop-blur-md">Minha conversão é pífia</button><button onclick="nextStep('Sem Decisores', 'Sem Decisores', 'Vamos quebrar essa barreira dos guardiões agora.')" class="p-4 bg-purple-900/20 border border-purple-500/20 hover:border-champagne transition rounded-2xl text-xs text-left group backdrop-blur-md">Não chego nos decisores</button>`;
+                const elem = document.getElementById(tid); if (elem) elem.remove();
+                
+                if(step === 0) {
+                    inputContainer.style.display = 'none';
+                    options.style.display = 'grid';
+
+                    messages.innerHTML += `<div class="animate-fade-in"><div class="text-white/90 bg-white/10 border border-white/10 p-5 md:p-6 rounded-3xl rounded-tl-none backdrop-blur-md shadow-lg"><span class="text-purple-400 font-bold italic block mb-2 text-xs">Helena diz:</span>Muito prazer, ${userAnswers.name}! Toda operação tem seus desafios.<br><br><strong>Em qual destes setores a sua empresa atua?</strong></div></div>`;
+                    
+                    options.innerHTML = `
+                        <button onclick="nextStep('Serviços B2B / Consultoria', 'B2B')" class="p-3 bg-purple-900/20 border border-purple-500/20 hover:border-champagne transition rounded-xl text-[10px] text-left group backdrop-blur-md font-bold uppercase tracking-wider">Serviços B2B</button>
+                        <button onclick="nextStep('Tecnologia / SaaS', 'Tech')" class="p-3 bg-purple-900/20 border border-purple-500/20 hover:border-champagne transition rounded-xl text-[10px] text-left group backdrop-blur-md font-bold uppercase tracking-wider">Tecnologia / SaaS</button>
+                        <button onclick="nextStep('Indústria / Físico', 'Fisico')" class="p-3 bg-purple-900/20 border border-purple-500/20 hover:border-champagne transition rounded-xl text-[10px] text-left group backdrop-blur-md font-bold uppercase tracking-wider">Indústria / Físico</button>
+                    `;
+                    step = 1;
+
+                } else if (step === 1) {
+                    let reaction = "";
+                    let botoesDor = "";
+
+                    if (userAnswers.sector === 'B2B') {
+                        reaction = 'No B2B, acesso a quem assina o cheque é tudo.';
+                        botoesDor = `
+                            <button onclick="nextStep('Não chego nos decisores', 'Matilha')" class="p-3 bg-purple-900/20 border border-purple-500/20 hover:border-champagne transition rounded-xl text-[10px] text-left group backdrop-blur-md font-bold uppercase tracking-wider">Não chego nos decisores</button>
+                            <button onclick="nextStep('Ciclo longo / Proposta travada', 'Hunter')" class="p-3 bg-purple-900/20 border border-purple-500/20 hover:border-champagne transition rounded-xl text-[10px] text-left group backdrop-blur-md font-bold uppercase tracking-wider">Propostas não convertem</button>`;
+                    } else if (userAnswers.sector === 'Tech') {
+                        reaction = 'Em Tech, volume qualificado é o coração da escala.';
+                        botoesDor = `
+                            <button onclick="nextStep('Leads desqualificados', 'Matilha')" class="p-3 bg-purple-900/20 border border-purple-500/20 hover:border-champagne transition rounded-xl text-[10px] text-left group backdrop-blur-md font-bold uppercase tracking-wider">Leads desqualificados</button>
+                            <button onclick="nextStep('Sócios presos nas vendas', 'Hunter')" class="p-3 bg-purple-900/20 border border-purple-500/20 hover:border-champagne transition rounded-xl text-[10px] text-left group backdrop-blur-md font-bold uppercase tracking-wider">Founder preso nas Demos</button>`;
+                    } else {
+                        reaction = 'Na indústria, processos blindados separam os líderes dos amadores.';
+                        botoesDor = `
+                            <button onclick="nextStep('Equipe reativa / Acomodada', 'Hunter')" class="p-3 bg-purple-900/20 border border-purple-500/20 hover:border-champagne transition rounded-xl text-[10px] text-left group backdrop-blur-md font-bold uppercase tracking-wider">Equipe comercial reativa</button>
+                            <button onclick="nextStep('Faturamento sem previsibilidade', 'Alpha')" class="p-3 bg-purple-900/20 border border-purple-500/20 hover:border-champagne transition rounded-xl text-[10px] text-left group backdrop-blur-md font-bold uppercase tracking-wider">Falta de previsibilidade</button>`;
+                    }
+
+                    messages.innerHTML += `<div class="animate-fade-in"><div class="text-white/90 bg-white/10 border border-white/10 p-5 md:p-6 rounded-3xl rounded-tl-none backdrop-blur-md shadow-lg"><span class="text-purple-400 font-bold italic block mb-2 text-xs">Helena diz:</span>${reaction} <br><br><strong>Onde o processo está travando mais na sua empresa hoje?</strong></div></div>`;
+                    options.innerHTML = botoesDor;
                     step = 2;
+
                 } else if (step === 2) {
-                    messages.innerHTML += `<div class="animate-fade-in"><div class="text-white/90 bg-white/10 border border-white/10 p-8 rounded-3xl rounded-tl-none backdrop-blur-md shadow-lg"><span class="text-purple-400 font-bold italic block mb-3 text-sm">Helena diz:</span>${reaction} <br><br>Qual sua ambição para os próximos 6 meses?</div></div>`;
-                    options.innerHTML = `<button onclick="nextStep('Dobrar Lucro', 'Dobrar Lucro', 'Fome de escala. O motor Hunter resolve.')" class="p-4 bg-white/5 border border-white/10 hover:border-champagne transition rounded-xl text-xs text-left italic backdrop-blur-md">Dobrar lucro agora</button><button onclick="nextStep('Domínio Total', 'Dominio', 'Mentalidade Apex. Vamos desenhar seu império.')" class="p-4 bg-white/5 border border-white/10 hover:border-champagne transition rounded-xl text-xs text-left italic backdrop-blur-md">Domínio absoluto</button>`;
+                    userAnswers.recommendedPlan = type; 
+
+                    messages.innerHTML += `<div class="animate-fade-in"><div class="text-white/90 bg-white/10 border border-white/10 p-5 md:p-6 rounded-3xl rounded-tl-none backdrop-blur-md shadow-lg"><span class="text-purple-400 font-bold italic block mb-2 text-xs">Helena diz:</span>Entendido, ${userAnswers.name}. <br><br>Para fecharmos seu mapa: <strong>qual é a sua grande meta para os próximos meses?</strong></div></div>`;
+                    options.innerHTML = `
+                        <button onclick="nextStep('Acelerar volume e fechar mais', 'Escala')" class="p-3 bg-white/5 border border-white/10 hover:border-champagne transition rounded-xl text-[10px] text-left italic backdrop-blur-md font-bold uppercase tracking-wider">Acelerar faturamento</button>
+                        <button onclick="nextStep('Liderar o mercado', 'Dominio')" class="p-3 bg-white/5 border border-white/10 hover:border-champagne transition rounded-xl text-[10px] text-left italic backdrop-blur-md font-bold uppercase tracking-wider">Domínio Absoluto do Setor</button>`;
                     step = 3;
+
                 } else {
-                    const wa = encodeURIComponent(`Olá Vitor! Helena fez meu diagnóstico comercial:\n\n- Modelo: ${userAnswers.model}\n- Gargalo: ${userAnswers.pain}\n- Ambição: ${userAnswers.goal}\n- Obs: ${userAnswers.custom}\n\nEstou pronto para o próximo nível.`);
-                    messages.innerHTML += `<div class="animate-fade-in"><div class="text-white/90 leading-relaxed bg-purple-900/30 border border-purple-500/40 p-10 rounded-3xl rounded-tl-none shadow-lg backdrop-blur-lg"><span class="text-champagne font-bold italic block mb-5 text-2xl">Veredito VILUAR</span>Vitor, analisei seus dados. Você é um gigante preso na operação. <br><br>O plano ideal para seu momento é o <strong class="text-champagne">HUNTER</strong>. Vamos falar agora?</div></div>`;
-                    options.innerHTML = `<a href="https://wa.me/${vitorPhone}?text=${wa}" target="_blank" class="w-full block text-center p-6 bg-champagne text-black font-extrabold uppercase text-[11px] tracking-[0.4em] rounded-2xl shadow-2xl transition btn-apex-gold">Falar com Estrategista</a>`;
+                    if (userAnswers.goal === 'Dominio' && (userAnswers.recommendedPlan === 'Matilha' || userAnswers.recommendedPlan === 'Hunter')) {
+                        userAnswers.recommendedPlan = "ALPHA / APEX"; 
+                    } else if (userAnswers.goal === 'Dominio' && userAnswers.recommendedPlan === 'Alpha') {
+                        userAnswers.recommendedPlan = "APEX";
+                    }
+
+                    const wa = encodeURIComponent(`Olá! Meu nome é ${userAnswers.name}.\n\nA Helena fez meu diagnóstico na VILUAR:\n- Setor: ${userAnswers.sector}\n- Gargalo Principal: ${userAnswers.pain}\n- Ambição: ${userAnswers.goal === 'Escala' ? 'Escalar Faturamento' : 'Liderança de Mercado'}\n\nA indicação da IA foi o plano *${userAnswers.recommendedPlan.toUpperCase()}*. Faz sentido conversarmos?`);
+                    
+                    messages.innerHTML += `<div class="animate-fade-in"><div class="text-white/90 leading-relaxed bg-purple-900/30 border border-purple-500/40 p-6 md:p-8 rounded-3xl rounded-tl-none shadow-lg backdrop-blur-lg"><span class="text-champagne font-bold italic block mb-3 text-base md:text-lg">Veredito VILUAR</span>Pelo seu cenário, a estrutura ideal para escalar em paz é o plano <strong class="text-champagne">${userAnswers.recommendedPlan.toUpperCase()}</strong>. Dá uma olhada nas opções aqui ao lado.<br><br>Faz sentido te conectar com um especialista da equipe?</div></div>`;
+                    
+                    options.innerHTML = `<a href="https://wa.me/${vitorPhone}?text=${wa}" target="_blank" class="w-full block text-center p-4 md:p-5 bg-champagne text-black font-extrabold uppercase text-[10px] tracking-[0.3em] rounded-xl shadow-2xl transition btn-apex-gold hover:scale-105">Falar com Especialista</a>`;
                 }
                 messages.scrollTop = messages.scrollHeight;
-            }, 1200);
+            }, 1000);
         }
         window.dispatchEvent(new Event('scroll'));
     </script>
